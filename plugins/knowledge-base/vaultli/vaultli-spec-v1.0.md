@@ -96,7 +96,7 @@ The INDEX.jsonl file always lives at the vault root, adjacent to `.kbroot`. All 
 
 vaultli recognizes two classes of files in the vault:
 
-**Native markdown files** are `.md` files whose content is the knowledge asset itself. These files carry their YAML frontmatter directly at the top of the file. Examples include documentation, guides, PRDs, meeting notes, and skill definitions.
+**Native markdown files** are `.md` files whose content is the knowledge asset itself. These files carry their YAML frontmatter directly at the top of the file. Examples include documentation, guides, PRDs, conversation notes, and skill definitions.
 
 **Sidecar markdown files** are `.md` files that provide metadata and documentation for a non-markdown asset. They are identified by their double extension: the original file's full name plus `.md` (e.g., `query.sql.md` is the sidecar for `query.sql`). The sidecar contains YAML frontmatter with a `source` field pointing to the original asset, plus optional prose documentation.
 

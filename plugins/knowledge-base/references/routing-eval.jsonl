@@ -8,17 +8,17 @@
 {"intent":"capture this exact phrasing as an original idea worth keeping","expected_skill":"signal-detector","ambiguous_with":["ingest"]}
 {"intent":"enrich this company page with the latest sourced state and timeline","expected_skill":"enrich"}
 {"intent":"audit KB citations and flag factual claims without sources","expected_skill":"citation-fixer"}
-{"intent":"process this meeting transcript and update attendee timelines","expected_skill":"meeting-ingestion","ambiguous_with":["ingest"]}
+{"intent":"process this conversation transcript and update participant timelines","expected_skill":"conversation-ingestion","ambiguous_with":["ingest"]}
 {"intent":"extract the text and entities from this PDF and file it with its raw source","expected_skill":"media-ingest","ambiguous_with":["ingest"]}
-{"intent":"transcribe this podcast episode and link the raw diarized transcript","expected_skill":"media-ingest","ambiguous_with":["meeting-ingestion"]}
+{"intent":"transcribe this podcast episode and link the raw diarized transcript","expected_skill":"media-ingest","ambiguous_with":["conversation-ingestion"]}
 {"intent":"import my Obsidian vault into a KB vault with a dry-run and redirects","expected_skill":"migrate","ambiguous_with":["setup"]}
 {"intent":"crawl my old notes archive for high-value KB candidates","expected_skill":"migrate"}
 {"intent":"synthesize concepts and recurring patterns from recent KB notes","expected_skill":"concept-synthesis"}
 {"intent":"mirror this book against my existing notes and personalize it","expected_skill":"concept-synthesis"}
 {"intent":"research what is new on the web since this KB page was last updated","expected_skill":"current-research"}
 {"intent":"verify this academic study and its replication before it enters the KB","expected_skill":"current-research"}
-{"intent":"brief me on tomorrow's Acme meeting from the KB","expected_skill":"briefing","ambiguous_with":["query"]}
-{"intent":"extract action items and waiting states from this meeting page","expected_skill":"task-manager"}
+{"intent":"brief me on tomorrow's Acme conversation from the KB","expected_skill":"briefing","ambiguous_with":["query"]}
+{"intent":"extract action items and waiting states from this conversation page","expected_skill":"task-manager"}
 {"intent":"generate a timestamped KB report with a source manifest","expected_skill":"reports"}
 {"intent":"prepare this KB page for public sharing with privacy redactions","expected_skill":"publish"}
 {"intent":"export this KB report to PDF and verify the rendered output","expected_skill":"publish","ambiguous_with":["reports"]}
@@ -31,7 +31,7 @@
 {"intent":"set up the knowledge base plugin for first use and import my files","expected_skill":"setup","ambiguous_with":["migrate"]}
 {"intent":"resolve contradictory facts and duplicate entities in a KB page","expected_skill":"conflict-resolution"}
 {"intent":"present two to four options and wait before proceeding","expected_skill":"ask-user"}
-{"intent":"ingest this source into the knowledge base","expected_skill":"ingest","ambiguous_with":["media-ingest","meeting-ingestion"]}
+{"intent":"ingest this source into the knowledge base","expected_skill":"ingest","ambiguous_with":["media-ingest","conversation-ingestion"]}
 {"intent":"skillify this KB feature with tests and evals","expected_skill":"skillify"}
 {"intent":"read this through the lens of my current strategy problem and give a playbook","expected_skill":"strategic-reading"}
 {"intent":"use vaultli to index validate and search a file-based vault","expected_skill":"vaultli"}

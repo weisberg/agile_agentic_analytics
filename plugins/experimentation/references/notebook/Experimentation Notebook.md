@@ -1,6 +1,6 @@
 # Experimentation Notebook
 
-This section contains the complete markdown library from the local **Experimentation Notebook** folder.
+This section contains the packaged **Experimentation Notebook** references.
 
 ## Core Lectures
 
@@ -39,7 +39,6 @@ This section contains the complete markdown library from the local **Experimenta
 - [25c. Debunking the 30-Day-Experiment Myth](25c.%20Debunking%20the%2030-Day-Experiment%20Myth.md)
 - [25g. Debunking the 30-Day-Experiment Myth](25g.%20Debunking%20the%2030-Day-Experiment%20Myth.md)
 - [25m. Debunking the 30-Day-Experiment Myth](25m.%20Debunking%20the%2030-Day-Experiment%20Myth.md)
-- [Slide Deck 1 - Email Experimentation at Vanguard - The Canon](Slide%20Deck%201%20-%20Email%20Experimentation%20at%20Vanguard%20-%20The%20Canon.md)
 - [Slide Deck 2 - When Is an Experiment Done](Slide%20Deck%202%20-%20When%20Is%20an%20Experiment%20Done.md)
 - [Slide Deck 6 - Where Experiments Fit in Marketing Measurement](Slide%20Deck%206%20-%20Where%20Experiments%20Fit%20in%20Marketing%20Measurement.md)
 

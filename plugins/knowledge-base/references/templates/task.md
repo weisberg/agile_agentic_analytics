@@ -7,7 +7,7 @@ status: open
 owner: "{owner}"
 due: null
 review_after: null
-source: "../meetings/YYYY-MM-DD-{meeting-slug}.md"
+source: "../conversations/YYYY-MM-DD-{conversation-slug}.md"
 related: []
 backlinks: []
 ---

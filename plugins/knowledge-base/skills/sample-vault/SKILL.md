@@ -22,7 +22,7 @@ mutating: true
 ## Contract
 
 - Sample vault content is synthetic and non-sensitive.
-- Fixtures cover people, company, concept, meeting, source, article, strategic reading, and sidecar assets.
+- Fixtures cover people, company, concept, conversation, source, article, strategic reading, and sidecar assets.
 - Walkthroughs include commands and expected outputs and must validate.
 - Mutating skill: it may update sample fixtures, but never with real names, private content, credentials, or user-specific paths.
 

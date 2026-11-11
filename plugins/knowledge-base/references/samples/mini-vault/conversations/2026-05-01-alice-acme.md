@@ -1,9 +1,9 @@
 ---
-id: meetings/2026-05-01-alice-acme
+id: conversations/2026-05-01-alice-acme
 title: Alice Acme Renewal Review
-description: Synthetic meeting demonstrating attendee propagation, decisions, action items, and company timeline updates.
-category: meeting
-tags: [sample, meeting, renewal-risk]
+description: Synthetic conversation demonstrating participant propagation, decisions, action items, and company timeline updates.
+category: conversation
+tags: [sample, conversation, renewal-risk]
 status: active
 related: [people/alice-example, companies/acme-example, queries/open-tasks]
 ---

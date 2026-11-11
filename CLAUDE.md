@@ -326,7 +326,7 @@ schema references, and an issue coverage ledger.
 |------|--------|
 | Core operations | `ask-user`, `resolver`, `setup`, `health`, `sample-vault`, `vaultli`, `skillify` |
 | Retrieval and outputs | `query`, `briefing`, `reports` |
-| Ingestion and migration | `ingest`, `meeting-ingestion`, `media-ingest`, `signal-detector`, `migrate` |
+| Ingestion and migration | `ingest`, `conversation-ingestion`, `media-ingest`, `signal-detector`, `migrate` |
 | Curation and synthesis | `enrich`, `citation-fixer`, `concept-synthesis`, `conflict-resolution`, `current-research`, `strategic-reading`, `task-manager` |
 | Publishing and automation | `publish`, `background-jobs` |
 

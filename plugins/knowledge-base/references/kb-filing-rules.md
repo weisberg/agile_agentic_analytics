@@ -10,7 +10,7 @@ format:
 - `people/` for notable people the user interacts with or discusses repeatedly.
 - `companies/` for organizations relevant to the user's work or interests.
 - `concepts/` for reusable frameworks, ideas, theses, methods, and original thinking.
-- `meetings/` for meeting-specific artifacts.
+- `conversations/` for conversation-specific artifacts.
 - `sources/` for raw or lightly processed source material that is not yet entity-centered.
 - `media/videos/`, `media/podcasts/`, or `media/x/` when the media artifact itself is the durable object.
 
@@ -27,7 +27,7 @@ to keep metadata and the derived index healthy:
 Create or update a page when the entity is likely to matter again:
 
 - The user knows, works with, advises, funds, studies, or repeatedly mentions the person or company.
-- The entity changes the interpretation of a meeting, source, or decision.
+- The entity changes the interpretation of a conversation, source, or decision.
 - The concept is a reusable mental model, framework, thesis, or insight.
 - The content captures the user's original thinking in their own words.
 
@@ -40,7 +40,7 @@ When a page mentions an entity, update the entity page with a link back to the
 source page. Include the date, short context, and source citation:
 
 ```markdown
-- YYYY-MM-DD - Mentioned in [[meetings/YYYY-MM-DD-short-description]] in the context of <brief context>. [Source: Meeting "<title>", YYYY-MM-DD]
+- YYYY-MM-DD - Mentioned in [[conversations/YYYY-MM-DD-short-description]] in the context of <brief context>. [Source: Conversation "<title>", YYYY-MM-DD]
 ```
 
 ## Page Update Rule

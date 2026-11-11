@@ -25,7 +25,7 @@ Read `references/analysis-standards.md` for the analytical spine.
 ### Phase 1: Evidence — the Decision and the Available Sources
 
 1. Name the operating decision the dashboard serves: the audience, the recurring
-   meeting/cadence, the decision owner, and the action threshold. A dashboard with
+   review cadence, the decision owner, and the action threshold. A dashboard with
    no recurring decision is a report, not an operating surface — say so.
 2. Inventory what data actually exists to power it: check `workspace/`, `data/`,
    schema docs, `dbt/`, existing dashboards, and prior specs. Do not spec a tile
@@ -83,7 +83,7 @@ definition shifts.
 
 **Audience:** ...
 **Operating decision:** ...
-**Cadence / meeting:** ...
+**Review cadence:** ...
 **Owner:** ...
 
 ## Metrics (primary / guardrail / diagnostic)

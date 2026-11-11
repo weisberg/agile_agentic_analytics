@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-- **Build it as a self-contained plugin (`plugin-development-toolkit`)** that lives in your existing `./plugins/` marketplace at `weisberg/agent_tools`, containing seven generic skills (`plugin-creator`, `plugin-component-author`, `plugin-validator`, `plugin-tester`, `plugin-marketplace-manager`, `plugin-publisher`, `plugin-improver`) plus one optional Vanguard layer (`vanguard-plugin-conventions`). This mirrors how Anthropic ships its own `plugin-dev` plugin (which itself bundles 7 expert skills covering hooks, MCP, commands, agents, plugin structure, settings, and skill development) and keeps every component cleanly namespaced.
+- **Build it as a self-contained plugin (`plugin-development-toolkit`)** that lives in your existing `./plugins/` marketplace at `weisberg/agent_tools`, containing seven generic skills (`plugin-creator`, `plugin-component-author`, `plugin-validator`, `plugin-tester`, `plugin-marketplace-manager`, `plugin-publisher`, `plugin-improver`). This mirrors how Anthropic ships its own `plugin-dev` plugin (which itself bundles 7 expert skills covering hooks, MCP, commands, agents, plugin structure, settings, and skill development) and keeps every component cleanly namespaced.
 - **The single most important spec fact** for your suite is that, per the official `Plugins reference`, *the only required field in `.claude-plugin/plugin.json` is `name`*; everything else (manifest schema, marketplace entry fields, hook/MCP merging rules, `${CLAUDE_PLUGIN_ROOT}` / `${CLAUDE_PLUGIN_DATA}` substitution, version resolution, the read-only plugin cache at `~/.claude/plugins/cache`, and `claude plugin validate`) is what the skills must enforce — write all skills against those rules, not against community blog posts.
 - **Cross-skill orchestration**: `plugin-creator` always delegates skill authoring to your existing Anthropic `skill-creator` skill (not a homegrown re-implementation), `plugin-component-author` is a single dispatcher skill with five `references/` files (one per component), and `plugin-improver` reuses `plugin-validator` and `plugin-tester` as subroutines. Open questions worth verifying are flagged at the end (notably: the `claude plugin validate` exact CLI output format, whether `marketplace.json` `version` field is honored anywhere, and whether `claude plugin tag` semver conventions apply to your internal commit-SHA versioning).
 
@@ -526,7 +526,6 @@ Empty array `[]` = full lockdown. Undefined = no restrictions.
 **Recommended deliverable**: a single plugin called `plugin-development-toolkit` that lives at `./plugins/plugin-development-toolkit/` in the user's existing marketplace repo. This mirrors Anthropic's own `plugin-dev` plugin and gets you:
 - Single-namespace install (`/plugin-development-toolkit:create-plugin`, etc.)
 - One version cadence
-- Clean way to ship a `vanguard-plugin-conventions` skill as an additive layer
 
 ### Skill graph
 
@@ -547,22 +546,19 @@ plugin-publisher ──┬──► plugin-validator (must pass before publish)
 
 plugin-tester ──► uses claude --plugin-dir + /reload-plugins; calls plugin-validator first
 
-vanguard-plugin-conventions  (additive layer; called by plugin-creator/improver
-                              when the user signals AAA/Vanguard intent)
 ```
 
 ### Skill catalog
 
 | Skill | Fires when | Primary outputs | Cross-references |
 |---|---|---|---|
-| **plugin-creator** | "create a new claude code plugin", "scaffold a plugin", "new plugin from scratch" | `.claude-plugin/plugin.json`, directory tree, README, stub files | `skill-creator`, `plugin-component-author`, `plugin-validator`, optionally `vanguard-plugin-conventions` |
+| **plugin-creator** | "create a new claude code plugin", "scaffold a plugin", "new plugin from scratch" | `.claude-plugin/plugin.json`, directory tree, README, stub files | `skill-creator`, `plugin-component-author`, `plugin-validator` |
 | **plugin-component-author** | "add a command/agent/hook/mcp/skill to an existing plugin" | One new component file with valid frontmatter and references | `skill-creator` (for skill subcomponents); `references/{commands,agents,hooks,mcp,skills}.md` |
 | **plugin-validator** | "validate this plugin", "check my plugin.json", "lint plugin" | Severity-ranked report (error/warning/info) + autofix suggestions | wraps `claude plugin validate`; static checks for path traversal, frontmatter, namespacing |
 | **plugin-tester** | "test my plugin locally", "smoke-test before I publish" | A test plan + transcript with `--plugin-dir`, `/reload-plugins`, exercise each component | `plugin-validator` (precondition) |
 | **plugin-marketplace-manager** | "add this plugin to my marketplace", "update marketplace.json", "validate marketplace" | Edited `marketplace.json`, with a new/updated plugin entry | `plugin-validator`; understands strict mode, source types, reserved names |
 | **plugin-publisher** | "publish this plugin", "release v1.2.0", "tag and push" | semver bump, CHANGELOG.md entry, `claude plugin tag --push`, marketplace.json update, git push | `plugin-validator`, `plugin-tester`, `plugin-marketplace-manager` |
-| **plugin-improver** | "review and improve this plugin", "what's missing in this plugin" | Improvement plan + applied edits | `plugin-validator`, `plugin-component-author`, optionally `vanguard-plugin-conventions` |
-| **vanguard-plugin-conventions** *(optional layer)* | The user mentions Vanguard, Orion, AAA, astack, scrum-master, athena-analyst, experiment-analyst, agentli, or asks to "apply Vanguard conventions" | Adds Vanguard naming, AAA framework references, scrum-master/astack patterns, Orion-team conventions to plugin output | called by plugin-creator and plugin-improver |
+| **plugin-improver** | "review and improve this plugin", "what's missing in this plugin" | Improvement plan + applied edits | `plugin-validator`, `plugin-component-author` |
 
 ### Why one `plugin-component-author` instead of five
 
@@ -610,7 +606,6 @@ Before writing files, gather:
 4. **Components** (any subset): commands, agents, skills, hooks, MCP servers, LSP servers, monitors, output styles, themes, executables.
 5. **Versioning strategy**: explicit semver (set `version`) or commit-SHA (omit `version`). Recommend commit-SHA for internal/active plugins.
 6. **Distribution target**: which marketplace repo and where it lives on disk (default: this repo's `./plugins/<name>/`).
-7. **Vanguard/AAA conventions?** If yes (user mentions Vanguard, Orion, AAA, astack, scrum-master, etc.), invoke `vanguard-plugin-conventions` after scaffold.
 
 Capture defaults from conversation context first; only ask the user for what isn't already obvious.
 
@@ -1073,7 +1068,6 @@ Analogous to Anthropic's `skill-improver`. Reads a plugin, scores it across dime
 7. **Path hygiene** — absolute paths, `..` traversal, missing `${CLAUDE_PLUGIN_ROOT}`, dead references.
 8. **Documentation** — README.md present and useful; CHANGELOG.md present; user-config documented.
 9. **Cross-platform** — Windows/PowerShell handling for hook scripts; `cmd /c` wrapper for stdio MCP `npx`.
-10. **Vanguard/AAA layer** — if the user signals Vanguard/Orion/AAA, hand off to `vanguard-plugin-conventions` for additional checks.
 
 ## Procedure
 
@@ -1110,79 +1104,6 @@ Analogous to Anthropic's `skill-improver`. Reads a plugin, scores it across dime
 
 ---
 
-### `skills/vanguard-plugin-conventions/SKILL.md` *(optional Vanguard layer)*
-
-```markdown
----
-name: vanguard-plugin-conventions
-description: Applies Vanguard Marketing Analytics & Experimentation Lead conventions to Claude Code plugins — Vanguard/Orion naming, AAA (Agile Agentic Analytics) framework references, scrum-master/astack orchestration patterns, athena-analyst and experiment-analyst sub-agent integration, and agentli memory-hierarchy hooks. This skill should be used whenever the user mentions Vanguard, Orion, AAA, astack, gstack, scrum-master, athena-analyst, experiment-analyst, agentli, or asks to "apply Vanguard conventions" / "make this Orion-team-ready" / "use AAA patterns". Layers on top of plugin-creator and plugin-improver outputs without replacing them.
-allowed-tools: Read, Write, Edit, Glob, Grep
----
-
-# Vanguard Plugin Conventions
-
-Adds Brian's Vanguard Orion-team conventions to a generic plugin. Always layered on top of `plugin-creator` or `plugin-improver`, never run alone.
-
-## When to use this skill
-
-- The user explicitly mentions Vanguard, Orion, AAA, astack, scrum-master, athena-analyst, experiment-analyst, agentli, or vanguard-plugin-template.
-- The user asks "make this Orion-ready" or similar.
-
-## Conventions to apply
-
-### Naming
-- Plugin name prefix: `vanguard-` or `orion-`.
-- Slash-command verbs map to AAA framework verbs (e.g. `/vanguard-x:plan`, `/vanguard-x:experiment`, `/vanguard-x:analyze`, `/vanguard-x:retro`).
-
-### AAA framework references
-- Add to `plugin.json` `keywords`: `["vanguard", "orion", "aaa", "agentic-analytics"]`.
-- README references the AAA framework's four phases (planning, design, execution, retrospective).
-
-### Astack pattern
-- If the plugin orchestrates anything analytical, define a `scrum-master` subagent in `agents/scrum-master.md` that delegates to:
-  - `agents/athena-analyst.md` — exploratory analysis
-  - `agents/experiment-analyst.md` — experiment readouts
-- The scrum-master's frontmatter `description` mentions the astack analytics adaptation of Garry Tan's gstack so Claude routes correctly.
-
-### agentli memory hooks
-- Add `SessionStart` and `InstructionsLoaded` hooks that call `agentli` to keep CLAUDE.md hierarchies fresh:
-  ```json
-  {
-    "hooks": {
-      "SessionStart": [{
-        "hooks": [{
-          "type": "command",
-          "command": "${CLAUDE_PLUGIN_ROOT}/scripts/agentli-sync.sh"
-        }]
-      }]
-    }
-  }
-  ```
-
-### vanguard-plugin-template alignment
-- Diff the plugin against `weisberg/agent_tools/plugins/vanguard-plugin-template`. Surface drift and offer to sync.
-
-### SKILL.md conventions
-- Skills follow the AAA SKILL.md pattern: a "When to use this skill" section, a "Procedure" section, a "References" section, third-person descriptions, "pushy" trigger language.
-
-## Procedure
-
-1. Detect signals (user keywords, existing files in the plugin).
-2. Read `vanguard-plugin-template/` if present in the marketplace.
-3. Diff target plugin against template; surface a checklist.
-4. Apply each convention with user consent (don't bulk-edit).
-5. Re-run `plugin-validator`.
-
-## References
-
-- `references/aaa-framework.md`
-- `references/astack-pattern.md`
-- `references/agentli-integration.md`
-- `references/vanguard-naming.md`
-```
-
----
-
 ## 4. Supporting `references/` and `scripts/`
 
 These are stubs/specifications for the bundled files each skill references. Brian or `skill-creator` can flesh them out during install.
@@ -1210,9 +1131,8 @@ These are stubs/specifications for the bundled files each skill references. Bria
 | plugin-publisher | `references/release-checklist.md` | The full publish-flow checklist. |
 | plugin-publisher | `references/changelog-format.md` | Keep-a-Changelog template. |
 | plugin-publisher | `references/version-resolution.md` | The 4-step version resolution order. |
-| plugin-improver | `references/improvement-rubric.md` | The 10 dimensions with scoring. |
+| plugin-improver | `references/improvement-rubric.md` | The nine dimensions with scoring. |
 | plugin-improver | `references/description-patterns.md` | Pulled from Anthropic's skill-creator: third-person, "pushy", trigger phrasings, examples. |
-| vanguard-plugin-conventions | `references/aaa-framework.md`, `astack-pattern.md`, `agentli-integration.md`, `vanguard-naming.md` | Brian-specific docs (he authors). |
 
 ### `scripts/` files (specifications)
 
@@ -1240,11 +1160,8 @@ plugin-publisher/scripts/
   update_changelog.py
 
 plugin-improver/scripts/
-  improve_plugin.py               # 10-dimension scorer; emits ranked improvement report.
+  improve_plugin.py               # Nine-dimension scorer; emits ranked improvement report.
 
-vanguard-plugin-conventions/scripts/
-  agentli-sync.sh                 # Stub; calls into Brian's agentli tool.
-  diff_against_template.py
 ```
 
 All Python scripts should be **stdlib-only** (per Anthropic's skill conventions) so they run in any environment without `pip install`.
@@ -1277,8 +1194,7 @@ weisberg/agent_tools/                              # marketplace repo root
             ├── plugin-tester/
             ├── plugin-marketplace-manager/
             ├── plugin-publisher/
-            ├── plugin-improver/
-            └── vanguard-plugin-conventions/        # optional
+            └── plugin-improver/
 ```
 
 ### `plugins/plugin-development-toolkit/.claude-plugin/plugin.json`
@@ -1286,7 +1202,7 @@ weisberg/agent_tools/                              # marketplace repo root
 ```json
 {
   "name": "plugin-development-toolkit",
-  "description": "Full-lifecycle Claude Code plugin development: create, modify, validate, test, publish, improve. Includes seven generic skills plus an optional Vanguard/AAA conventions layer.",
+  "description": "Full-lifecycle Claude Code plugin development: create, modify, validate, test, publish, improve. Includes seven generic skills.",
   "author": {
     "name": "Brian Weisberg",
     "url": "https://github.com/weisberg"
@@ -1294,7 +1210,7 @@ weisberg/agent_tools/                              # marketplace repo root
   "homepage": "https://github.com/weisberg/agent_tools/tree/main/plugins/plugin-development-toolkit",
   "repository": "https://github.com/weisberg/agent_tools",
   "license": "MIT",
-  "keywords": ["claude-code", "plugin", "scaffold", "validator", "marketplace", "publish", "vanguard", "orion", "aaa"]
+  "keywords": ["claude-code", "plugin", "scaffold", "validator", "marketplace", "publish"]
 }
 ```
 
@@ -1308,7 +1224,7 @@ Add this object to the `plugins` array of your existing `weisberg/agent_tools/.c
 {
   "name": "plugin-development-toolkit",
   "source": "./plugins/plugin-development-toolkit",
-  "description": "Full-lifecycle Claude Code plugin development: create, modify, validate, test, publish, improve. Includes seven generic skills plus an optional Vanguard/AAA conventions layer.",
+  "description": "Full-lifecycle Claude Code plugin development: create, modify, validate, test, publish, improve. Includes seven generic skills.",
   "category": "development",
   "tags": ["plugin-dev", "scaffold", "validator", "marketplace", "publisher"]
 }
@@ -1333,7 +1249,7 @@ Then trigger any of the skills:
 ```bash
 /plugin-development-toolkit:plugin-creator       # explicit invocation
 # — or just describe the task naturally —
-"Create a new plugin called orion-experiments with a hook that lints SQL files."
+"Create a new plugin called experiment-tools with a hook that lints SQL files."
 ```
 
 ### Testing the toolkit before publishing
@@ -1368,11 +1284,9 @@ These are places where the docs were ambiguous, behavior is in flux, or I made a
 
 7. **`claude plugin tag` working dir** — I'm relying on docs that say "run from inside the plugin's folder", but if Brian's plugins are a sibling to a marketplace.json at the repo root, this works fine. For monorepo setups you may need `cd plugins/<name>` first.
 
-8. **`vanguard-plugin-template` exact structure** — I have not seen Brian's actual template; the `vanguard-plugin-conventions` skill should `Glob` and `Read` it during operation, not assume a layout. Consider adding a `references/template-snapshot.md` once Brian shares it.
 
-9. **`agentli` integration surface** — I described an `agentli-sync.sh` placeholder. Brian should provide the actual command-line interface so the SessionStart hook calls work.
 
-10. **Whether to bundle this as a plugin or as user-scope skills** — I chose plugin-bundling because that's what Brian asked for and what fits his marketplace. If he ever wants these skills to have **un-namespaced** invocations (e.g. `/plugin-creator` not `/plugin-development-toolkit:plugin-creator`), he'd need to install them at user scope under `~/.claude/skills/` instead. The trade-off is loss of versioning and team-distribution.
+8. **Whether to bundle this as a plugin or as user-scope skills** — I chose plugin-bundling because that's what Brian asked for and what fits his marketplace. If he ever wants these skills to have **un-namespaced** invocations (e.g. `/plugin-creator` not `/plugin-development-toolkit:plugin-creator`), he'd need to install them at user scope under `~/.claude/skills/` instead. The trade-off is loss of versioning and team-distribution.
 
 11. **Char budget for skill listings** — combined description+`when_to_use` is capped at 1,536 chars, and the global skill listing budget defaults to 8,000 chars or 1% of context window (whichever is greater). With 8 skills in this toolkit averaging ~600 chars each, you're at ~4,800 chars — comfortable. But if Brian installs many more plugins, descriptions may get truncated; raise `SLASH_COMMAND_TOOL_CHAR_BUDGET` env var or set lower-priority skills to `"name-only"` in `skillOverrides`.
 

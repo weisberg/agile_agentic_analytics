@@ -2,7 +2,7 @@
 name: media-ingest
 version: 0.2.0
 description: >-
-  Ingest non-conversational media into the KB — PDFs, books, articles and web pages, browser captures, video, audio and voice notes, screenshots, images, and code repos — choosing the right extractor (text, OCR, transcript, metadata, repo scan), preserving raw source, creating sidecars, and extracting cited entities and quotes. Trigger on 'process this PDF/video/podcast/article', 'save this webpage/screenshot', 'transcribe this voice note', 'capture this browser page', 'ingest this repo'. Absorbs article, browser, and voice-note ingestion. For meeting transcripts use meeting-ingestion; for the routing front door use ingest.
+  Ingest non-conversational media into the KB — PDFs, books, articles and web pages, browser captures, video, audio and voice notes, screenshots, images, and code repos — choosing the right extractor (text, OCR, transcript, metadata, repo scan), preserving raw source, creating sidecars, and extracting cited entities and quotes. Trigger on 'process this PDF/video/podcast/article', 'save this webpage/screenshot', 'transcribe this voice note', 'capture this browser page', 'ingest this repo'. Absorbs article, browser, and voice-note ingestion. For conversation transcripts use conversation-ingestion; for the routing front door use ingest.
 triggers:
   - "ingest this media"
   - "process this pdf"

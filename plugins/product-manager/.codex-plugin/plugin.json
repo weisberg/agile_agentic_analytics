@@ -1,6 +1,6 @@
 {
   "name": "product-manager",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "description": "Product management toolkit for authoring PRDs and turning them into executable, agent-ready implementation plans.",
   "author": {
     "name": "Brian Weisberg"

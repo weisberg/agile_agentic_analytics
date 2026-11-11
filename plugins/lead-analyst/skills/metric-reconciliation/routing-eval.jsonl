@@ -1,0 +1,2 @@
+{"intent":"reconcile two KPI extracts across sources, checking coverage, attribution, and observation windows","expected_skill":"metric-reconciliation"}
+{"intent":"compare actuals with a prior forecast vintage and identify missing slices and unresolved residuals","expected_skill":"metric-reconciliation"}

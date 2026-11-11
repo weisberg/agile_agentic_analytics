@@ -1,8 +1,8 @@
 {
   "name": "lead-analyst",
   "displayName": "Lead Analyst",
-  "version": "0.1.1",
-  "description": "Senior analyst workflows for intake, source inventory, planning, metric contracts, lineage, SQL review, diagnostics, briefs, dashboard work, forecasting, reviews, executive readouts, and decision logs.",
+  "version": "0.2.1",
+  "description": "Senior analyst workflows for intake, planning, metric contracts and reconciliation, SQL review, diagnostics, forecasting, reproducible handoffs, executive readouts, and decision logs.",
   "author": {
     "name": "Brian Weisberg"
   },
@@ -16,6 +16,8 @@
     "analysis-planning",
     "metric-contract",
     "metric-lineage",
+    "metric-reconciliation",
+    "analysis-handoff",
     "data-quality",
     "sql-review",
     "eda",

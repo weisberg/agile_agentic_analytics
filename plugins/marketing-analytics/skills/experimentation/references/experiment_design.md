@@ -76,7 +76,7 @@ duration_days = ceil(n_total / daily_eligible_traffic)
 
 Where:
 - `n_total = n_per_group * num_groups`
-- `daily_eligible_traffic` = average daily users meeting experiment eligibility
+- `daily_eligible_traffic` = average daily users eligible for the experiment
 
 ### Adjustments
 

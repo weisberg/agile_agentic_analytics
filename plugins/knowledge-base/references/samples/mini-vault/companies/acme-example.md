@@ -5,18 +5,18 @@ description: Synthetic company page used to demonstrate company state, risk trac
 category: company
 tags: [sample, renewal-risk]
 status: active
-related: [people/alice-example, meetings/2026-05-01-alice-acme, concepts/decision-quality, projects/acme-strategic-reading]
+related: [people/alice-example, conversations/2026-05-01-alice-acme, concepts/decision-quality, projects/acme-strategic-reading]
 ---
 
 # Acme Example
 
 ## State
 
-Acme Example has a synthetic renewal-risk concern tied to unclear operational ownership. [Source: Meeting "Alice Acme Renewal Review", 2026-05-01]
+Acme Example has a synthetic renewal-risk concern tied to unclear operational ownership. [Source: Conversation "Alice Acme Renewal Review", 2026-05-01]
 
 ## Timeline
 
-- **2026-05-01** | Alice Example asked for a dashboard showing unresolved action items by owner. [Source: Meeting "Alice Acme Renewal Review", 2026-05-01]
+- **2026-05-01** | Alice Example asked for a dashboard showing unresolved action items by owner. [Source: Conversation "Alice Acme Renewal Review", 2026-05-01]
 
 ## See Also
 

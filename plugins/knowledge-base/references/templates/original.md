@@ -5,7 +5,7 @@ description: "{One sentence describing the original idea.}"
 category: original
 status: active
 tags: []
-source_context: "{conversation, voice note, meeting, or document}"
+source_context: "{conversation, voice note, or document}"
 related: []
 backlinks: []
 ---

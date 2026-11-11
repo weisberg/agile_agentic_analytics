@@ -284,7 +284,7 @@ from each task as `Context bundle: bundle-checkout-core + [task-specific files]`
 ## 9. Validation Gates — How You Know a Phase Is Done
 
 Each phase ends in a **gate**: a set of checks that must all pass before the next
-phase begins. Gates are not status meetings; they are runnable.
+phase begins. Every gate is runnable.
 
 For each gate, specify:
 

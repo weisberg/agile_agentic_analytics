@@ -24,8 +24,8 @@ another survivor skill.
   `references/schemas/page-types.md`.
 - #37 Article enrichment: absorbed by `skills/media-ingest/SKILL.md` with
   `references/raw-source-storage.md`.
-- #38 Meeting ingestion: `skills/meeting-ingestion/SKILL.md` and the sample
-  meeting fixture.
+- #38 Conversation ingestion: `skills/conversation-ingestion/SKILL.md` and the sample
+  conversation fixture.
 - #39 Media ingest: `skills/media-ingest/SKILL.md`, sidecar guidance, and
   raw-source guidance.
 - #40 Voice-note ingest: absorbed by `skills/media-ingest/SKILL.md` with

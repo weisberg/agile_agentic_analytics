@@ -2,7 +2,7 @@
 name: task-manager
 version: 0.2.0
 description: >-
-  Manage tasks, commitments, waiting states, and follow-ups backed by KB pages and meeting/action-item sources. Trigger on 'KB tasks', 'extract action items', 'what do I owe / what am I waiting on', 'track this commitment'. For proactively prepping a briefing document use briefing; for extracting a whole meeting into pages use meeting-ingestion.
+  Manage tasks, commitments, waiting states, and follow-ups backed by KB pages and conversation/action-item sources. Trigger on 'KB tasks', 'extract action items', 'what do I owe / what am I waiting on', 'track this commitment'. For proactively prepping a briefing document use briefing; for extracting a whole conversation into pages use conversation-ingestion.
 triggers:
   - "kb tasks"
   - "extract action items"
@@ -31,18 +31,18 @@ mutating: true
 
 - Treat `$ARGUMENTS` as the task source, owner/status filter, date window, or desired task view.
 - Quick mode: extract or answer a narrow "what do I owe / wait on" question.
-- Standard mode: update task pages/sections from one meeting, message, or project.
-- Deep mode: reconcile tasks across meetings/projects, waiting states, and stale follow-ups.
+- Standard mode: update task pages/sections from one conversation, message, or project.
+- Deep mode: reconcile tasks across conversations/projects, waiting states, and stale follow-ups.
 - Use `ask-user` when owner, due date, or commitment wording is ambiguous enough to change accountability.
 
 ## Evidence Requirements
 
-- Inspect source meeting/message/project pages and existing task records before creating duplicates.
+- Inspect source conversation/message/project pages and existing task records before creating duplicates.
 - Preserve the source link/back-link and keep completed/waiting status auditable.
 
 ## Workflow
 
-- Extract tasks from meetings, messages, voice notes, and project pages.
+- Extract tasks from conversations, messages, voice notes, and project pages.
 - Normalize status: open, waiting, scheduled, done, dropped.
 - Write task pages or task sections with citations and back-links.
 - Generate next-action views for briefings.

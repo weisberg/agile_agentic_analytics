@@ -97,7 +97,7 @@ Format labels as `Action verb + short qualifier`.
 Good labels:
 
 - `Merge into existing page`
-- `Create new meeting page`
+- `Create new conversation page`
 - `Archive first`
 - `Show list`
 
@@ -155,12 +155,12 @@ about 200 additional pages.
 ```markdown
 [Routing] **Where should this go?**
 
-Meeting notes mention Jane Smith and the Acme deal. Both already have knowledge
+Conversation notes mention Jane Smith and the Acme deal. Both already have knowledge
 pages, so either location could be valid.
 
 1. **Merge into Jane's page** - add this to her timeline
 2. **Add to Acme deal page** - treat it as deal context
-3. **Create meeting page** - keep the notes standalone
+3. **Create conversation page** - keep the notes standalone
 4. **Skip** - do not file this now
 ```
 
@@ -187,7 +187,7 @@ can safely continue, especially:
 - Ingestion routing decisions.
 - Entity enrichment merge-vs-create decisions.
 - Knowledge filing location choices.
-- Meeting-note filing choices.
+- Conversation-note filing choices.
 - Archive scan-vs-ingest gates.
 
 Reference this pattern instead of inventing a new choice format.

@@ -16,4 +16,4 @@ Decision quality improves when owners, evidence, alternatives, and review dates 
 
 ## Evidence
 
-- Acme Example's renewal-risk example depends on visible ownership and unresolved action tracking. [Source: Meeting "Alice Acme Renewal Review", 2026-05-01]
+- Acme Example's renewal-risk example depends on visible ownership and unresolved action tracking. [Source: Conversation "Alice Acme Renewal Review", 2026-05-01]

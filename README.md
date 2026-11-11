@@ -127,14 +127,7 @@ graph operations, provenance, privacy, publishing, automation, and plugin
 maintenance workflows. Includes the bundled `vaultli` CLI plus synthetic sample
 vault fixtures.
 
-| Area | Components |
-|-----------|-------------|
-| Core | `/knowledge-base:kb-ops`, `resolver`, `setup`, `health`, `maintenance`, `dashboard`, `vaultli` |
-| Retrieval | `query`, `search-modes`, `source-router`, `graph-ops`, `briefing`, `reports` |
-| Ingestion | `ingest`, `signal-detector`, `article-enrichment`, `meeting-ingestion`, `media-ingest`, `voice-note-ingest`, `browser-ingest`, `raw-source`, `cold-start`, `migrate`, `archive-crawler` |
-| Knowledge work | `enrich`, `citation-fixer`, `frontmatter-guard`, `filing-rules`, `concept-synthesis`, `book-mirror`, `academic-verify`, `current-research`, `strategic-reading`, `originals`, `task-manager` |
-| Governance | `privacy-security`, `quality-gate`, `context-checkpoint`, `integration-contracts`, `release-upgrade`, `devex-review`, `sample-vault`, `skillify` |
-| Agents | `kb-curator`, `kb-researcher`, `kb-ops-auditor` |
+[Knowledge Base setup and examples](plugins/knowledge-base/README.md) · [Skills and agents](PLUGINS_AND_SKILLS.md#knowledge-base)
 
 ### A/B Testing
 

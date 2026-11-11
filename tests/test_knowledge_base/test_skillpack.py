@@ -178,10 +178,15 @@ def test_issue_coverage_maps_all_kb_roadmap_issues() -> None:
 def test_sample_vault_builds_first_index_and_validates(tmp_path: Path) -> None:
     vault = tmp_path / "mini-vault"
     shutil.copytree(SAMPLE_VAULT, vault)
-    (vault / "INDEX.jsonl").unlink(missing_ok=True)
 
     env = os.environ.copy()
     env["PYTHONPATH"] = str(KB_ROOT)
+    validate = [sys.executable, "-m", "vaultli", "--json", "validate", "--root", str(vault)]
+
+    returncode, bundled_index = run_json(validate, cwd=REPO_ROOT, env=env)
+    assert returncode == 0, bundled_index
+    assert bundled_index["ok"] is True
+    (vault / "INDEX.jsonl").unlink()
 
     returncode, index_payload = run_json(
         [sys.executable, "-m", "vaultli", "--json", "index", "--root", str(vault)],
@@ -192,11 +197,7 @@ def test_sample_vault_builds_first_index_and_validates(tmp_path: Path) -> None:
     assert index_payload["ok"] is True
     assert index_payload["result"]["indexed"] >= 7
 
-    returncode, validation_payload = run_json(
-        [sys.executable, "-m", "vaultli", "--json", "validate", "--root", str(vault)],
-        cwd=REPO_ROOT,
-        env=env,
-    )
+    returncode, validation_payload = run_json(validate, cwd=REPO_ROOT, env=env)
     assert returncode == 0, validation_payload
     assert validation_payload["ok"] is True
 

@@ -8,7 +8,7 @@ sources from inventing incompatible shapes.
 schema_version: kb-source-envelope/v1
 idempotency_key: provider:event-id-or-content-hash
 provider: gmail|calendar|drive|browser|webhook|filesystem|manual
-event_type: message|meeting|document|article|file|task|custom
+event_type: message|conversation|document|article|file|task|custom
 source_uri: provider://stable/source
 retrieved_at: 2026-05-20T12:00:00Z
 occurred_at: 2026-05-20T11:30:00Z

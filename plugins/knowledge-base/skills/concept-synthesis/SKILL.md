@@ -43,7 +43,7 @@ mutating: true
 
 ## Workflow
 
-- Search recent originals, reflections, meeting notes, and concept stubs (or load the book text and TOC).
+- Search recent originals, reflections, conversation notes, and concept stubs (or load the book text and TOC).
 - Cluster by recurring theme; distinguish duplicates from adjacent ideas and map book sections to KB parallels and counterexamples.
 - Set an evidence threshold before writing a synthesis or mirror page.
 - Create or update concept pages with See Also links, provenance, and quotes within copyright limits.

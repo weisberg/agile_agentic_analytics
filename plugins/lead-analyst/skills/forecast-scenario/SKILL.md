@@ -19,6 +19,10 @@ history is untrustworthy, route to `data-quality-audit` before forecasting; if t
 output must go to leadership, hand off to `executive-readout`; if you are choosing
 between actions rather than projecting an outcome, use `analysis-planning`.
 
+For actual-versus-plan, forecast restatements, or comparisons across forecast
+vintages, use `metric-reconciliation` before interpreting a gap. Preserve the
+original and revised plans, including each source's as-of date and scope.
+
 Read `references/analysis-standards.md` for the analytical spine.
 
 ## Workflow
@@ -57,6 +61,17 @@ driven by an explicit, named assumption change (conversion improves X because of
 Y; churn worsens because of Z), never a blanket "+/- 15%". Scenario **bounds**
 should come from historical dispersion of the drivers or a defensible business
 rationale — say where each bound comes from.
+
+For a campaign or channel plan, model one row per initiative and outcome
+period. Record eligible audience, expected treatment reach after exclusions
+and holdouts, comparable benchmark and vintage, outcome rate, response lag,
+and low/base/high assumptions. Distinguish the underlying business baseline
+from outcomes forecast under the campaign measurement rule. Spread outcomes over their expected periods,
+including spillover beyond launch month. Identify overlapping audiences or
+credit and validate deduplication before adding contributions. Carry pending
+inputs as unavailable and report which part of the target the forecast covers.
+Label benchmark projections as scenarios. A causal impact forecast needs an
+incremental effect estimate and assumptions about where it will apply.
 
 ### Phase 4: Sensitivity Table (which assumption owns the decision)
 

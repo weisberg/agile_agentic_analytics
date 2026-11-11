@@ -16,7 +16,7 @@ The synthetic source argues that visible ownership prevents drift; Acme's renewa
 
 ## Applied Playbook
 
-- **Do:** make action ownership visible before automating reminders. [Source: Meeting "Alice Acme Renewal Review", 2026-05-01]
+- **Do:** make action ownership visible before automating reminders. [Source: Conversation "Alice Acme Renewal Review", 2026-05-01]
 - **Avoid:** adding background jobs before the owner model is explicit. [Source: Synthetic Article On Agent Operations, 2026-05-20]
 - **Watch for:** unresolved tasks with no review date. [Source: Sample fixture, 2026-05-20]
 

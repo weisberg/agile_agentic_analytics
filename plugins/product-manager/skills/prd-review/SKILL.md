@@ -40,7 +40,7 @@ Hard gates:
 Evidence requirements:
 
 - Inspect the supplied PRD and any referenced research, analytics, tickets,
-  designs, support notes, prior PRDs, meeting notes, or decision logs.
+  designs, support notes, prior PRDs, stakeholder notes, or decision logs.
 - Every finding must cite a section, heading, line, source path, or explicit
   absence. Unsupported criticism is not a finding.
 - Separate facts verified in source material from reviewer judgment. Mark weak

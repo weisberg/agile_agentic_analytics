@@ -6,7 +6,7 @@ description: >
   laws (citation, back-link, raw-source preservation, filing by subject). Trigger
   on "ingest this", "save this to the knowledge base", "add this source to my
   KB", "capture this for the KB". This skill routes; it does not re-implement the
-  per-media workflows. For a meeting transcript use meeting-ingestion; for PDFs,
+  per-media workflows. For a conversation transcript use conversation-ingestion; for PDFs,
   articles, video, audio, voice notes, browser captures, screenshots, or repos
   use media-ingest; for noticing entities in ordinary chat use signal-detector;
   for bulk import of an existing store use migrate or setup.
@@ -62,7 +62,7 @@ that owns it. Enforce the shared ingestion laws no matter which sub-skill runs.
 Every fact written to a KB page must carry an inline `[Source: ...]` citation.
 
 - **User's statements:** `[Source: User, {context}, YYYY-MM-DD]`
-- **Meeting data:** `[Source: Meeting "{title}", YYYY-MM-DD]`
+- **Conversation data:** `[Source: Conversation "{title}", YYYY-MM-DD]`
 - **Email/message:** `[Source: email from {name} re: {subject}, YYYY-MM-DD]`
 - **Web content:** `[Source: {publication}, {URL}, YYYY-MM-DD]`
 - **Social media:** `[Source: X/@handle, YYYY-MM-DD](URL)` (include link)
@@ -74,7 +74,7 @@ Classify the input, then delegate:
 
 | Input | Delegate to |
 | --- | --- |
-| Meeting transcript or notes | `meeting-ingestion` |
+| Conversation transcript or notes | `conversation-ingestion` |
 | PDF, book, article, web page, browser capture | `media-ingest` |
 | Video, audio, podcast, voice note | `media-ingest` |
 | Screenshot, image, code repo | `media-ingest` |
@@ -121,7 +121,7 @@ prose shorthand.
 
 ## Anti-Patterns
 
-- **Re-implementing a sub-skill inline.** Delegate to `meeting-ingestion` or `media-ingest`; do not restate their workflows here.
+- **Re-implementing a sub-skill inline.** Delegate to `conversation-ingestion` or `media-ingest`; do not restate their workflows here.
 - **Ingesting without back-links.** Every notable entity mentioned must have a back-link from its page (Iron Law).
 - **Skipping raw source preservation.** Every ingested item must have recoverable provenance.
 - **Appending to State sections.** State is rewritten with the current best understanding on every update.
@@ -134,9 +134,9 @@ prose shorthand.
 INGESTED: [title]
 ==================
 
-Routed to: [meeting-ingestion / media-ingest / signal-detector / migrate / setup]
+Routed to: [conversation-ingestion / media-ingest / signal-detector / migrate / setup]
 Page: [slug]
-Type: [person / company / meeting / media / concept]
+Type: [person / company / conversation / media / concept]
 Source: [source description]
 
 Entities detected: N

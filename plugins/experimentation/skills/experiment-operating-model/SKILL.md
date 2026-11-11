@@ -114,7 +114,7 @@ If required evidence is missing, continue with explicit assumptions only when th
 
 - Diagnose maturity before prescribing structure.
 - Separate experiment builders, evidence reviewers, and decision owners for regulated or high-stakes work.
-- Design earned autonomy: teams gain speed by meeting standards, not by bypassing review.
+- Design earned autonomy: teams qualify for faster reviews by satisfying the standards.
 - Make null-result capture part of the operating model.
 - Define review tiers by risk, not by political importance.
 - Prefer a thin center of excellence that sets standards and enables teams over a permanent analysis bottleneck.
@@ -132,7 +132,7 @@ For `.experimentation/operating-model.md` or `.experimentation/reviews/<program>
 
 - A team both builds, analyzes, and approves its own high-risk experiment.
 - The program rewards only wins and hides nulls.
-- Governance is treated as a meeting rather than a decision system.
+- Governance lacks defined decision rights and follow-through.
 - The CoE becomes a queue that slows every test.
 - Maturity roadmap skips from basic holdouts to adaptive personalization without capability gates.
 

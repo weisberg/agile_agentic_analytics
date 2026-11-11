@@ -65,5 +65,5 @@ This skill is backed by the shared deterministic KB operations harness. Use thes
 
 ## Anti-Patterns
 
-- Publishing raw meeting notes, or removing citations to make prose cleaner.
+- Publishing raw conversation notes, or removing citations to make prose cleaner.
 - Claiming a PDF succeeded without confirming the output file exists.

@@ -5,3 +5,4 @@
 {"intent": "compare conversion funnels before and after the redesign", "expected_skill": "funnel-analysis"}
 {"intent": "identify the bottlenecks and abandonment in the onboarding funnel", "expected_skill": "funnel-analysis", "forbidden_skill": "marketing-analytics:web-analytics"}
 {"intent": "design an A/B test for the checkout-redesign CRO hypothesis", "expected_skill": "ab-testing:design-experiment", "forbidden_skill": "funnel-analysis"}
+{"intent":"build a funnel health scorecard from aggregate stage metrics without a shared entity key","expected_skill":"funnel-analysis"}

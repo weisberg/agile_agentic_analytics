@@ -272,39 +272,44 @@ SKILL_SPECS = [
         ],
     },
     {
-        "slug": "meeting-ingestion",
+        "slug": "conversation-ingestion",
         "version": "0.2.0",
         "description": (
-            "Ingest a meeting transcript or notes into the KB — preserve the raw "
-            "transcript, extract attendees, decisions, tensions and action items, "
-            "write an analysis-above-the-line meeting page, and propagate every "
-            "attendee and company to their entity timelines and back-links. Trigger "
-            "on 'process this meeting', 'ingest this meeting', 'file this transcript', "
-            "'meeting notes to KB'. This is the only skill that owns 'process this "
-            "meeting'. For non-meeting media (PDF, video, article, voice note) use "
-            "media-ingest; for the general routing front door use ingest."
+            "File a conversation transcript or notes from an interview, research discussion, "
+            "or support exchange. Preserve the raw material, capture decisions and actions, "
+            "and update participant and company timelines. Trigger on 'process this conversation', "
+            "'ingest this conversation', 'file this transcript', or 'conversation notes to KB'. "
+            "For standalone media use media-ingest. For source routing use ingest."
         ),
-        "triggers": ["process this meeting", "ingest this meeting", "file this transcript", "meeting notes to kb"],
+        "triggers": [
+            "process this conversation",
+            "ingest this conversation",
+            "file this transcript",
+            "conversation notes to kb",
+        ],
         "tools": ["search", "read", "write", "exec"],
         "mutating": True,
         "contract": [
             "The raw transcript or notes are preserved as provenance and trusted over any AI summary.",
-            "Every attendee and notable company/concept is propagated to entity pages.",
-            "The meeting page captures the crux, decisions, changed state, and follow-ups — not a bullet dump.",
+            "Every participant and notable company/concept is propagated to entity pages.",
+            "The conversation page captures the crux, decisions, changed state, and follow-ups — not a bullet dump.",
         ],
         "workflow": [
-            "Preserve the transcript and meeting metadata as raw source.",
-            "Extract attendees, organizations, decisions, action items, dates, and unspoken tensions.",
-            "Write the meeting page with analysis above the raw transcript link.",
-            "Update every attendee/company timeline and back-link (a meeting is not ingested until this is done).",
+            "Route standalone publications and recordings through `media-ingest`.",
+            "Preserve the transcript and conversation metadata as raw source.",
+            "Look up the source and title across the vault. Reuse the matching page and preserve its ID and links.",
+            "Extract participants, organizations, decisions, action items, dates, and unspoken tensions.",
+            "Write the conversation page with analysis above the raw transcript link.",
+            "Update every participant/company timeline and back-link (a conversation is not ingested until this is done).",
             "Run `citation-audit`, `graph-audit`, and `raw-source-audit`.",
         ],
         "output": [
-            "MEETING INGESTED",
-            "Page, attendees, entities updated, timeline entries, decisions, raw transcript.",
+            "CONVERSATION INGESTED",
+            "Page, participants, entities updated, timeline entries, decisions, raw transcript.",
+            "New pages use conversations/<YYYY-MM-DD>-<slug>.md.",
         ],
         "anti": [
-            "Trusting an AI meeting summary over the transcript source.",
+            "Trusting an AI conversation summary over the transcript source.",
             "Stopping before entity propagation is complete.",
         ],
     },
@@ -319,8 +324,8 @@ SKILL_SPECS = [
             "sidecars, and extracting cited entities and quotes. Trigger on 'process "
             "this PDF/video/podcast/article', 'save this webpage/screenshot', "
             "'transcribe this voice note', 'capture this browser page', 'ingest this "
-            "repo'. Absorbs article, browser, and voice-note ingestion. For meeting "
-            "transcripts use meeting-ingestion; for the routing front door use ingest."
+            "repo'. Absorbs article, browser, and voice-note ingestion. For conversation "
+            "transcripts use conversation-ingestion; for the routing front door use ingest."
         ),
         "triggers": [
             "ingest this media",
@@ -416,7 +421,7 @@ SKILL_SPECS = [
             "A book mirror is personalized against the KB, not a generic summary; book claims link to chapters/locations and KB parallels.",
         ],
         "workflow": [
-            "Search recent originals, reflections, meeting notes, and concept stubs (or load the book text and TOC).",
+            "Search recent originals, reflections, conversation notes, and concept stubs (or load the book text and TOC).",
             "Cluster by recurring theme; distinguish duplicates from adjacent ideas and map book sections to KB parallels and counterexamples.",
             "Set an evidence threshold before writing a synthesis or mirror page.",
             "Create or update concept pages with See Also links, provenance, and quotes within copyright limits.",
@@ -476,24 +481,24 @@ SKILL_SPECS = [
         "slug": "briefing",
         "version": "0.2.0",
         "description": (
-            "Assemble a proactive briefing from KB context — a daily digest, meeting "
+            "Assemble a proactive briefing from KB context — a daily digest, conversation "
             "prep, or a project/entity brief — surfacing risks, decisions needed, open "
             "loops, changed state, and source links. Trigger on 'brief me on X', "
-            "'daily briefing', 'meeting prep', 'prep me for tomorrow's meeting', 'what "
+            "'daily briefing', 'conversation prep', 'prep me for tomorrow's conversation', 'what "
             "should I know before'. This pushes a prepared briefing document; to pull "
             "the answer to one specific question use query; for a saved, timestamped "
             "analytical report with a source manifest use reports."
         ),
-        "triggers": ["brief me on", "daily briefing", "meeting prep", "prep for tomorrows meeting"],
+        "triggers": ["brief me on", "daily briefing", "conversation prep", "prep for tomorrows conversation"],
         "tools": ["search", "read", "exec"],
         "mutating": False,
         "contract": [
             "Briefings are concise, sourced, and action-oriented — never a dump of search results.",
-            "Upcoming meetings and open loops are connected to the relevant people, companies, and projects.",
+            "Upcoming conversations and open loops are connected to the relevant people, companies, and projects.",
             "Unknowns and stale context are flagged with what the user should do next.",
         ],
         "workflow": [
-            "Identify the briefing scope and time horizon (day, meeting, project, entity).",
+            "Identify the briefing scope and time horizon (day, conversation, project, entity).",
             "Retrieve related pages, timelines, tasks, and recent sources with `query`.",
             "Summarize what matters, what changed, decisions needed, and risks.",
             "Include follow-up questions and stale-context warnings.",
@@ -509,10 +514,10 @@ SKILL_SPECS = [
         "version": "0.2.0",
         "description": (
             "Manage tasks, commitments, waiting states, and follow-ups backed by KB "
-            "pages and meeting/action-item sources. Trigger on 'KB tasks', 'extract "
+            "pages and conversation/action-item sources. Trigger on 'KB tasks', 'extract "
             "action items', 'what do I owe / what am I waiting on', 'track this "
             "commitment'. For proactively prepping a briefing document use briefing; "
-            "for extracting a whole meeting into pages use meeting-ingestion."
+            "for extracting a whole conversation into pages use conversation-ingestion."
         ),
         "triggers": ["kb tasks", "extract action items", "what do i owe", "what am i waiting on"],
         "tools": ["search", "read", "write", "exec"],
@@ -522,7 +527,7 @@ SKILL_SPECS = [
             "Completed and waiting tasks stay auditable instead of disappearing.",
         ],
         "workflow": [
-            "Extract tasks from meetings, messages, voice notes, and project pages.",
+            "Extract tasks from conversations, messages, voice notes, and project pages.",
             "Normalize status: open, waiting, scheduled, done, dropped.",
             "Write task pages or task sections with citations and back-links.",
             "Generate next-action views for briefings.",
@@ -606,7 +611,7 @@ SKILL_SPECS = [
             "Artifact path, format, audience, redactions, citations, render checks, approval state.",
         ],
         "anti": [
-            "Publishing raw meeting notes, or removing citations to make prose cleaner.",
+            "Publishing raw conversation notes, or removing citations to make prose cleaner.",
             "Claiming a PDF succeeded without confirming the output file exists.",
         ],
     },
@@ -712,7 +717,7 @@ SKILL_SPECS = [
         "mutating": True,
         "contract": [
             "Sample vault content is synthetic and non-sensitive.",
-            "Fixtures cover people, company, concept, meeting, source, article, strategic reading, and sidecar assets.",
+            "Fixtures cover people, company, concept, conversation, source, article, strategic reading, and sidecar assets.",
             "Walkthroughs include commands and expected outputs and must validate.",
         ],
         "workflow": [
@@ -734,7 +739,7 @@ SKILL_SPECS = [
             "First-run setup and import wizard for the knowledge-base plugin — "
             "validate the plugin/vaultli install, choose a sample, existing, or new "
             "vault, set privacy and source-scope defaults, then run the gated "
-            "cold-start import across files, contacts, meetings, articles, notes, and "
+            "cold-start import across files, contacts, conversations, articles, notes, and "
             "repositories with sample-before-bulk checks. Trigger on 'set up my KB', "
             "'first-time KB setup', 'configure KB', 'cold start', 'bootstrap knowledge "
             "base', 'first import'. Absorbs cold-start. To migrate an existing tool's "
@@ -758,7 +763,7 @@ SKILL_SPECS = [
             "Validate the plugin load path and `vaultli --help`.",
             "Offer sample vault, existing vault, or new vault; set privacy/source-scope defaults.",
             "Run `vaultli init/index/validate` as appropriate.",
-            "Offer gated import phases (files, contacts, meetings, articles, notes, repositories); sample 3-5 items per phase, then bulk with checkpoints.",
+            "Offer gated import phases (files, contacts, conversations, articles, notes, repositories); sample 3-5 items per phase, then bulk with checkpoints.",
             "Run `frontmatter-audit` and `dashboard`, then produce a setup report and next steps.",
         ],
         "output": ["KB SETUP", "Mode, vault root, import phases, validation, skipped steps, next actions."],
@@ -826,7 +831,7 @@ def ops_commands(slug: str) -> list[str]:
         "signal-detector": ["query", "privacy-audit"],
         "enrich": ["citation-audit", "graph-audit"],
         "citation-fixer": ["citation-audit"],
-        "meeting-ingestion": ["citation-audit", "graph-audit", "raw-source-audit"],
+        "conversation-ingestion": ["citation-audit", "graph-audit", "raw-source-audit"],
         "media-ingest": ["raw-source-audit", "privacy-audit"],
         "migrate": ["frontmatter-audit", "dashboard"],
         "concept-synthesis": ["query", "graph-audit"],

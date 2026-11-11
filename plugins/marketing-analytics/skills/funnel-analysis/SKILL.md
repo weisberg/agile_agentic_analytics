@@ -8,8 +8,9 @@ description: >
   comparison. Also trigger on 'where are we losing people' or 'why is conversion
   low.' For site traffic sources and session behavior use web-analytics; for
   running the A/B test that validates a CRO fix use the experimentation skill;
-  this skill measures step-by-step drop-off and prioritizes bottlenecks. If event
-  data is not yet in the workspace, run data-extraction first.
+  this skill measures step-by-step drop-off and prioritizes bottlenecks. It also
+  builds funnel health scorecards from aggregate stage metrics when sources
+  lack a shared entity key.
 
 disable-model-invocation: false
 ---
@@ -17,7 +18,19 @@ disable-model-invocation: false
 # Funnel Analysis
 
 Multi-step funnel construction, statistical drop-off analysis, bottleneck ranking,
-revenue-impact estimation, and CRO hypothesis generation.
+revenue-impact estimation, CRO hypothesis generation, and aggregate stage
+monitoring.
+
+## Choose the measurement path
+
+- **Linked journey:** Use the event-based workflow below when stages can be
+  linked at a verified user or session grain. Record the eligible entry
+  population and verify identity coverage, event order, and observation windows.
+- **Stage health scorecard:** Use [the scorecard workflow](references/stage-health-scorecard.md)
+  for an operating view with independently measured stages, aggregate-only
+  sources, or incomplete entity linkage. If both views are requested, give each
+  its own inputs and report. Limit journey conversion to the population with
+  verified linkage and disclose its coverage.
 
 ## Contract
 
@@ -38,7 +51,7 @@ for running the A/B test that validates a fix use the **experimentation** skill;
 for email-sequence conversion use `email-analytics`. See
 `../../references/skill-index.md` for the portfolio map.
 
-**Evidence required (inputs):**
+**Evidence required for the linked journey:**
 - `workspace/raw/events.csv` — `user_id`, `event_name`, `timestamp` (+ optional
   properties). Required. If absent, STOP and run **data-extraction** first.
 - `workspace/config/funnel_definition.json` — step sequence, time windows,
@@ -52,7 +65,7 @@ for email-sequence conversion use `email-analytics`. See
 experimentation, reporting, paid-media. Builder detail in
 `references/authoring-notes.md`.
 
-**Hard STOP (data integrity):** if `events.csv` is missing required columns, or
+**Linked journey stop condition:** if `events.csv` is missing required columns, or
 the inferred/declared funnel has a step with zero entering users, stop and report
 — a funnel that can't be constructed yields meaningless conversion rates.
 
@@ -61,7 +74,7 @@ Parse `$ARGUMENTS` for inline paths, funnel definition, or window overrides.
 ## Workflow
 
 1. **Validate inputs.** Load `events.csv`; verify `user_id`, `event_name`,
-   `timestamp`. Apply the Hard STOP gate.
+   `timestamp`. Apply the linked journey stop condition.
 
 2. **Funnel-definition gate (AskUserQuestion).** When no
    `funnel_definition.json` is supplied and multiple plausible step sequences
@@ -122,7 +135,7 @@ be published routes through **compliance-review**.
 - `DONE` — funnel constructed, metrics + bottlenecks + hypotheses written.
 - `DONE_WITH_CONCERNS` — e.g., no revenue data (impact omitted), thin volume at a
   stage, inferred funnel unconfirmed.
-- `BLOCKED` — Hard STOP tripped (bad/missing events); state the fix.
+- `BLOCKED` — bad or missing linked event data prevents construction; state the fix.
 - `NEEDS_CONTEXT` — funnel definition unresolved by the user.
 
 ## Anti-Patterns

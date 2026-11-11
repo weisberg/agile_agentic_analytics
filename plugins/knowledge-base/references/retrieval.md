@@ -15,7 +15,7 @@ overlap.
 | tags, category, status, domain, scope | metadata | `"${CLAUDE_PLUGIN_ROOT}/bin/vaultli" --json search --category --tag` |
 | "read the actual page" | body hydrate | `"${CLAUDE_PLUGIN_ROOT}/bin/vaultli" --json resolve --body`, `cat` |
 | people, companies, relationships | graph | back-link traversal (below) |
-| dates, meetings, events, sequence | timeline | `"${CLAUDE_PLUGIN_ROOT}/bin/vaultli" --json search` + page timelines |
+| dates, conversations, events, sequence | timeline | `"${CLAUDE_PLUGIN_ROOT}/bin/vaultli" --json search` + page timelines |
 | concept / fuzzy topic | semantic-overlap | `"${CLAUDE_PLUGIN_ROOT}/bin/vaultli" --json search --semantic` |
 | across multiple vaults or scopes | federated | `"${CLAUDE_PLUGIN_ROOT}/bin/vaultli" --json federated-search` |
 | current / external developments | freshness | hand off to `current-research` |
@@ -24,6 +24,8 @@ Rules:
 
 - Use metadata filters before semantic overlap; overlap is token matching over
   indexed metadata, not a vector database.
+- If a category filter misses an older record, retry by title or source
+  across the vault. Preserve the stored ID and category when reusing the record.
 - Search results are **pointers**. Never answer from `search` metadata alone
   when the body or source content matters — hydrate with `resolve`, `cat`, or
   `context`.

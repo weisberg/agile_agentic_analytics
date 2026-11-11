@@ -6,7 +6,7 @@ category: query
 tags: [sample, sql, tasks]
 status: active
 source: ./open_tasks.sql
-related: [meetings/2026-05-01-alice-acme]
+related: [conversations/2026-05-01-alice-acme]
 ---
 
 # Open Tasks By Owner Query

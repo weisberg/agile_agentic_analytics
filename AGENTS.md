@@ -14,6 +14,8 @@ preserve both harness surfaces.
   - `.agents/plugins/marketplace.json`
   - `plugins/<plugin>/.claude-plugin/plugin.json`
   - `plugins/<plugin>/.codex-plugin/plugin.json`
+- `PLUGINS_AND_SKILLS.md` is generated from the catalog and component
+  frontmatter. Regenerate it with `npm run render`.
 - After marketplace metadata, plugin versions, component flags, or shared skill
   frontmatter changes, run `npm run render`.
 - Before handoff, run at minimum:

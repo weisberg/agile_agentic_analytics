@@ -2,7 +2,7 @@
 
 The synthetic mini vault under `references/samples/mini-vault` demonstrates:
 
-- people, company, concept, meeting, source, article, and strategic-reading pages
+- people, company, concept, conversation, source, article, and strategic-reading pages
 - a non-markdown SQL asset with a sidecar
 - frontmatter fields used by `vaultli`
 - citations, back-links, and relationship hints

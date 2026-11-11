@@ -10,7 +10,7 @@ The plugin ships 24 consolidated skills that cover the full KB lifecycle.
 | --- | --- |
 | Core operations | `ask-user`, `resolver`, `setup`, `health`, `sample-vault`, `vaultli`, `skillify` |
 | Retrieval and outputs | `query`, `briefing`, `reports` |
-| Ingestion and migration | `ingest`, `meeting-ingestion`, `media-ingest`, `signal-detector`, `migrate` |
+| Ingestion and migration | `ingest`, `conversation-ingestion`, `media-ingest`, `signal-detector`, `migrate` |
 | Curation and synthesis | `enrich`, `citation-fixer`, `concept-synthesis`, `conflict-resolution`, `current-research`, `strategic-reading`, `task-manager` |
 | Publishing and automation | `publish`, `background-jobs` |
 
@@ -86,9 +86,9 @@ can route on exact failures instead of parsing prose.
 | `references/issue-coverage.md` | GitHub issue closeout map for the KB roadmap. |
 | `references/routing-eval.jsonl` | Resolver coverage fixture with at least one realistic intent per skill. |
 | `references/benchmarks/retrieval-benchmarks.jsonl` | Retrieval benchmark queries and expected sample-vault hits. |
-| `references/templates/` | Page templates for people, companies, concepts, meetings, sources, reports, originals, and tasks. |
+| `references/templates/` | Page templates for people, companies, concepts, conversations, sources, reports, originals, and tasks. |
 | `references/examples/` | Source-envelope and schedule examples for deterministic command tests. |
-| `references/samples/mini-vault/` | Synthetic sample vault with people, companies, concepts, meetings, sources, strategic reading, and non-markdown sidecars. |
+| `references/samples/mini-vault/` | Synthetic sample vault with people, companies, concepts, conversations, sources, strategic reading, and non-markdown sidecars. |
 
 ## Structure
 

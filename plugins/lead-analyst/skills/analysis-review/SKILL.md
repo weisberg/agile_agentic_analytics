@@ -22,6 +22,8 @@ decision risk.
 If the review finds an undefined KPI, recommend `metric-contract`. If the review
 finds evidence trust problems, recommend `data-quality-audit`. If the analysis is
 valid but poorly communicated for leadership, recommend `executive-readout`.
+Use `metric-reconciliation` to quantify discrepancies across extracts. For a
+reviewed recurring SQL analysis, use `analysis-handoff` to preserve its rerun steps.
 
 ## Workflow
 

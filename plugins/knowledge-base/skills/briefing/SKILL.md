@@ -2,12 +2,12 @@
 name: briefing
 version: 0.2.0
 description: >-
-  Assemble a proactive briefing from KB context — a daily digest, meeting prep, or a project/entity brief — surfacing risks, decisions needed, open loops, changed state, and source links. Trigger on 'brief me on X', 'daily briefing', 'meeting prep', 'prep me for tomorrow's meeting', 'what should I know before'. This pushes a prepared briefing document; to pull the answer to one specific question use query; for a saved, timestamped analytical report with a source manifest use reports.
+  Assemble a proactive briefing from KB context — a daily digest, conversation prep, or a project/entity brief — surfacing risks, decisions needed, open loops, changed state, and source links. Trigger on 'brief me on X', 'daily briefing', 'conversation prep', 'prep me for tomorrow's conversation', 'what should I know before'. This pushes a prepared briefing document; to pull the answer to one specific question use query; for a saved, timestamped analytical report with a source manifest use reports.
 triggers:
   - "brief me on"
   - "daily briefing"
-  - "meeting prep"
-  - "prep for tomorrows meeting"
+  - "conversation prep"
+  - "prep for tomorrows conversation"
 allowed-tools:
   - Read
   - Bash
@@ -22,15 +22,15 @@ mutating: false
 ## Contract
 
 - Briefings are concise, sourced, and action-oriented — never a dump of search results.
-- Upcoming meetings and open loops are connected to the relevant people, companies, and projects.
+- Upcoming conversations and open loops are connected to the relevant people, companies, and projects.
 - Unknowns and stale context are flagged with what the user should do next.
 - Read-only by default: do not write a briefing artifact unless the user asks to save it or the workflow routes to `reports`.
 
 ## Intake And Modes
 
-- Treat `$ARGUMENTS` as the subject plus optional audience, date window, meeting/event, and source scope.
+- Treat `$ARGUMENTS` as the subject plus optional audience, date window, conversation/event, and source scope.
 - Quick mode: answer "what should I know" from a narrow entity/project slice.
-- Standard mode: produce a meeting or daily prep brief with risks, decisions, open loops, and sources.
+- Standard mode: produce a conversation or daily prep brief with risks, decisions, open loops, and sources.
 - Deep mode: compare multiple projects/entities over a wider date window and call out stale or missing context.
 - Use `ask-user` when the requested briefing mixes personal/team/org scopes without a clear audience.
 
@@ -41,7 +41,7 @@ mutating: false
 
 ## Workflow
 
-- Identify the briefing scope and time horizon (day, meeting, project, entity).
+- Identify the briefing scope and time horizon (day, conversation, project, entity).
 - Retrieve related pages, timelines, tasks, and recent sources with `query`.
 - Summarize what matters, what changed, decisions needed, and risks.
 - Include follow-up questions and stale-context warnings.

@@ -80,6 +80,6 @@ stakeholder must answer a decision-changing question before routing.
 
 - Treating "can you pull data on X" as a sufficient request.
 - Starting analysis before naming the decision owner.
-- Accepting "ASAP" without asking what meeting or decision creates the urgency.
+- Accepting "ASAP" without asking which deadline or decision creates the urgency.
 - Turning every vague ask into a giant project instead of a crisp next step.
 - Removing stakeholder wording that reveals ambiguity or politics.

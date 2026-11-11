@@ -13,7 +13,7 @@
   },
   "routing": {
     "primary_subject": "companies/acme-example",
-    "candidate_skill": "meeting-ingestion"
+    "candidate_skill": "conversation-ingestion"
   },
   "entities": {
     "people": ["Alice Example"],

@@ -137,11 +137,11 @@ def test_checkpoint_event_normalization_and_schedule_validation(tmp_path: Path) 
         "--provider",
         "fixture",
         "--event-type",
-        "meeting-follow-up",
+        "conversation-follow-up",
     )
     envelope = event_payload["envelope"]
     assert envelope["schema_version"] == "kb-source-envelope/v1"
-    assert envelope["idempotency_key"].startswith("fixture:meeting-follow-up:")
+    assert envelope["idempotency_key"].startswith("fixture:conversation-follow-up:")
     assert envelope["content"]["title"] == "Acme Renewal Review Follow-Up"
 
     _, schedule_payload = run_kb_ops("validate-schedule", "--file", str(WEEKLY_HEALTH))

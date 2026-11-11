@@ -1,0 +1,2 @@
+{"intent":"make this recurring SQL analysis reproducible so another analyst can rerun it","expected_skill":"analysis-handoff"}
+{"intent":"check whether the analysis bundle changed and verify the exact query, source vintages, and rerun steps","expected_skill":"analysis-handoff"}

@@ -62,7 +62,6 @@ Use this map before loading notebook sources. Load only the files needed for the
 - `notebook/16. Communicating Experiment Results to Senior Stakeholders.md`
 - `notebook/19. Unified Measurement_ How Experiments Fit with MMM and Attribution.md`
 - `notebook/20. The Future of Experimentation in Marketing (2025–2030).md`
-- `notebook/Slide Deck 1 - Email Experimentation at Vanguard - The Canon.md`
 - `notebook/Slide Deck 2 - When Is an Experiment Done.md`
 - `notebook/Slide Deck 6 - Where Experiments Fit in Marketing Measurement.md`
 

@@ -119,7 +119,7 @@ Run the spine first. Then run the relevant channel section(s).
 4. **Audience overlap and frequency.** If the same recipient is in multiple concurrent email tests, document the interaction. For lifecycle programs, check that variant assignment is sticky across sends in the same campaign.
 5. **List source bias.** Are recently-acquired addresses balanced across variants? New cohorts behave differently from tenured cohorts.
 6. **Attribution window.** What's the conversion attribution window from send? Is it documented? Is it the same as production reporting?
-7. **Regulatory.** For Vanguard/financial-services contexts: did Compliance review both variants? Are fair-balance and disclosure requirements met in *both* arms? A "winning" variant that's not approvable can't ship — surface this in design audit, not after.
+7. **Regulatory.** For financial services, did Compliance review both variants? Are fair-balance and disclosure requirements met in *both* arms? A "winning" variant that's not approvable can't ship — surface this in design audit, not after.
 
 ### 🌐 Web / On-site
 
@@ -248,6 +248,6 @@ flag as 🔴 Critical and recommend escalation to the experimentation council / 
 - Johari, Pekelis, Walsh — sequential testing and continuous monitoring
 - Athey & Imbens — heterogeneous treatment effects, causal inference
 - Vaver & Koehler / Google — geo-experiments and matched-market design
-- Vanguard internal: experimentation playbook, OEC catalog, guardrail taxonomy, MTA reconciliation framework
+- Where available, consult the organization’s experimentation playbook, outcome metric catalog, guardrail taxonomy, and attribution reconciliation guidance.
 
 When citing externally, cite the mechanism, not just the name.

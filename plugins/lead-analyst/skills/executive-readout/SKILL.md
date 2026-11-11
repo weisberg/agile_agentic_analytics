@@ -25,12 +25,19 @@ Use `references/causal-claims-guide.md` before using causal language.
 
 1. **Identify the decision.** State the decision, owner, timing, and audience.
 2. **Extract load-bearing evidence.** Pull only the facts, estimates, caveats,
-   and assumptions that affect the recommendation.
+   and assumptions that affect the recommendation. For a performance gap,
+   name the comparison period or plan vintage and confirm comparable scope
+   with `metric-reconciliation` when needed. To explain the gap, compare each
+   contributor with its expectation and show any unexplained remainder.
+   Share of the actual total describes composition. A gap driver needs a
+   contributor-level comparison or other supporting evidence.
 3. **Check claim strength.** Downgrade causal or confident language when the
    evidence does not support it.
 4. **Frame options.** If there is a real choice, show 2-3 options with upside,
    downside, and when to choose each.
 5. **Make the recommendation.** Lead with action, confidence, risk, and owner.
+   For unresolved drivers, name the next check, its owner, and the decision
+   the result could change.
 6. **Move detail to appendix.** Keep definitions, quality checks, and detailed
    cuts available without making the readout flabby.
 7. **Write the artifact.** Save a durable readout when requested or when the

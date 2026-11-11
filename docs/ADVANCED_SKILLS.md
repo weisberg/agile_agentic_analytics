@@ -1,9 +1,7 @@
 # Advanced Skill Design Patterns from gstack
 
 This document distills the advanced features, workflow mechanics, and writing style
-choices from the `SKILL.md` files under:
-
-`/Users/weisberg/Documents/Development/gh/gstack/`
+choices from the gstack repository’s `SKILL.md` files.
 
 The gstack skill set is best understood as a prompt-operated engineering system, not
 as a loose collection of slash commands. Each skill defines a specialist role, an

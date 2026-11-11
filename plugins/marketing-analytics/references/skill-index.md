@@ -17,7 +17,7 @@
 
 - **clv-modeling** — Probabilistic CLV using BG/NBD and Gamma-Gamma with Bayesian extensions. Triggers: CLV, LTV, customer lifetime value, CLV:CAC ratio, BG/NBD, Gamma-Gamma, churn probability, high-value customers.
 - **audience-segmentation** — RFM scoring, K-Means/DBSCAN clustering, cohort retention analysis. Triggers: segmentation, customer segments, cohort analysis, RFM, behavioral clustering, personas, retention curves, segment migration.
-- **funnel-analysis** — Multi-step funnel tracking, bottleneck identification, revenue impact estimation. Triggers: funnel, conversion funnel, drop-off, CRO, bottleneck, checkout flow, abandonment, user flow.
+- **funnel-analysis** — Linked conversion journeys, bottleneck identification, revenue impact estimation, and aggregate stage health scorecards. Triggers: funnel, funnel health, stage scorecard, conversion funnel, drop-off, CRO, bottleneck, checkout flow, abandonment, user flow.
 - **email-analytics** — Deliverability monitoring, click-based engagement analysis, lifecycle flow optimization. Triggers: email analytics, deliverability, bounce rate, click rate, lifecycle email, drip campaign, send-time optimization, SPF/DKIM/DMARC.
 - **web-analytics** — GA4 extraction, behavioral pattern detection, anomaly detection, predictive audiences. Triggers: web analytics, GA4, Google Analytics, site traffic, sessions, bounce rate, traffic sources, UTM parameters, Mixpanel, Amplitude.
 - **seo-content** — Search Console integration, keyword tracking, content performance, AI search (GEO). Triggers: SEO, keyword ranking, search console, organic search, content audit, technical SEO, AI Overviews, GEO, SERP, page speed.

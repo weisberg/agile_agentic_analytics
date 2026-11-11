@@ -2,7 +2,7 @@
 name: setup
 version: 0.2.0
 description: >-
-  First-run setup and import wizard for the knowledge-base plugin — validate the plugin/vaultli install, choose a sample, existing, or new vault, set privacy and source-scope defaults, then run the gated cold-start import across files, contacts, meetings, articles, notes, and repositories with sample-before-bulk checks. Trigger on 'set up my KB', 'first-time KB setup', 'configure KB', 'cold start', 'bootstrap knowledge base', 'first import'. Absorbs cold-start. To migrate an existing tool's export use migrate; for synthetic demo fixtures use sample-vault.
+  First-run setup and import wizard for the knowledge-base plugin — validate the plugin/vaultli install, choose a sample, existing, or new vault, set privacy and source-scope defaults, then run the gated cold-start import across files, contacts, conversations, articles, notes, and repositories with sample-before-bulk checks. Trigger on 'set up my KB', 'first-time KB setup', 'configure KB', 'cold start', 'bootstrap knowledge base', 'first import'. Absorbs cold-start. To migrate an existing tool's export use migrate; for synthetic demo fixtures use sample-vault.
 triggers:
   - "set up my kb"
   - "first time kb setup"
@@ -45,7 +45,7 @@ mutating: true
 - Validate the plugin load path and `"${CLAUDE_PLUGIN_ROOT}/bin/vaultli" --json --help`.
 - Offer sample vault, existing vault, or new vault; set privacy/source-scope defaults.
 - Run `"${CLAUDE_PLUGIN_ROOT}/bin/vaultli" --json init/index/validate` as appropriate.
-- Offer gated import phases (files, contacts, meetings, articles, notes, repositories); sample 3-5 items per phase, then bulk with checkpoints.
+- Offer gated import phases (files, contacts, conversations, articles, notes, repositories); sample 3-5 items per phase, then bulk with checkpoints.
 - Run `frontmatter-audit` and `dashboard`, then produce a setup report and next steps.
 
 ## Operating System Backing

@@ -20,6 +20,8 @@ the answer, challenges the answer, and turns it into a decision memo.
 | `/lead-analyst:analysis-planning` | Plan analytical work before execution: decision, metrics, evidence, data-quality gates, candidate methods, and handoff artifact. |
 | `/lead-analyst:metric-contract` | Define or reconcile KPI contracts with numerator, denominator, grain, source of truth, caveats, and change control. |
 | `/lead-analyst:metric-lineage` | Trace KPIs from dashboard/report back through SQL, models, events, source tables, and transformation logic. |
+| `/lead-analyst:metric-reconciliation` | Compare reports, plan vintages, or methods at a shared grain and document incompatible scopes and residuals. |
+| `/lead-analyst:analysis-handoff` | Capture exact SQL, definitions, checks, and rerun steps in a folder with verifiable file fingerprints. |
 | `/lead-analyst:sql-review` | Review SQL, dbt models, BI queries, and notebook queries for analytical correctness and decision risk. |
 | `/lead-analyst:eda-profile` | Profile datasets before analysis: grain, coverage, missingness, duplicates, distributions, and anomalies. |
 | `/lead-analyst:metric-movement-diagnostic` | Diagnose why a KPI moved by separating measurement issues, mix shift, segments, timing, and plausible drivers. |
@@ -48,9 +50,11 @@ vague question
   -> /lead-analyst:analysis-planning
   -> /lead-analyst:metric-contract       (if definitions are loose)
   -> /lead-analyst:metric-lineage         (if dashboards or sources disagree)
+  -> /lead-analyst:metric-reconciliation  (to quantify a gap on a common basis)
   -> /lead-analyst:data-quality-audit    (if evidence trust is unclear)
   -> /lead-analyst:analysis-brief
   -> /lead-analyst:analysis-review
+  -> /lead-analyst:analysis-handoff        (for recurring SQL analyses)
   -> /lead-analyst:executive-readout
   -> /lead-analyst:decision-log
 ```

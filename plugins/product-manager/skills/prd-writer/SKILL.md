@@ -38,7 +38,7 @@ Intake must classify the request before writing:
 - `revision`: revise an existing PRD when the user asks for direct edits.
 
 Evidence requirement: inspect all provided source docs, analytics, research,
-tickets, meeting notes, designs, and prior drafts before making claims. For
+tickets, stakeholder notes, designs, and prior drafts before making claims. For
 standard/deep PRDs, require at least two independent evidence classes for the
 problem statement or explicitly label the gap. Never invent numbers, citations,
 customer quotes, owners, dates, or legal/compliance positions.

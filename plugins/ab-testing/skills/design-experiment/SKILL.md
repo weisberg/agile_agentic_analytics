@@ -263,7 +263,7 @@ Tailor the exact thresholds to the test, but keep them this concrete. "Ship if i
 
 ### Step 13 — Compliance and review checkpoints
 
-For financial services (Vanguard) and other regulated contexts, embed these before launch — not at readout:
+For financial services and other regulated contexts, define these checks before launch.
 
 - **Compliance review of both arms.** A winning variant that's not approvable cannot ship; both arms must be approvable individually.
 - **Fair-balance and disclosure parity.** Required disclosures must appear with matched prominence in both arms.

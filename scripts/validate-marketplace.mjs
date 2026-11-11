@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parse as parseYaml } from "yaml";
+import { generatedDocumentation } from "./marketplace-docs.mjs";
 import {
   AUTHENTICATION_VALUES,
   CLAUDE_MARKETPLACE_PATH,
@@ -310,7 +311,8 @@ async function validateAgents(pluginDir) {
 }
 
 async function validateGeneratedFiles(catalog) {
-  for (const file of generatedFiles(catalog)) {
+  const files = [...generatedFiles(catalog), ...await generatedDocumentation(catalog, repoRoot)];
+  for (const file of files) {
     const actualPath = repoPath(repoRoot, file.path);
     let actual = "";
     try {
@@ -322,7 +324,7 @@ async function validateGeneratedFiles(catalog) {
     if (actual !== file.text) {
       add(`${file.path}: generated file is stale; run npm run render.`);
     }
-    if (/\bTODO\b/.test(actual)) {
+    if (file.path.endsWith(".json") && /\bTODO\b/.test(actual)) {
       add(`${file.path}: generated files must not contain TODO placeholders.`);
     }
   }

@@ -206,7 +206,7 @@ The practical fields for useful retrieval are:
 - `id`: stable path-derived identifier, used by links and dependencies.
 - `title`: human-readable display name.
 - `description`: one precise sentence explaining what the page or asset is for.
-- `category`: useful type such as `person`, `company`, `concept`, `meeting`,
+- `category`: useful type such as `person`, `company`, `concept`, `conversation`,
   `source`, `query`, `template`, `runbook`, `report`, or `task`.
 - `tags`: flat, retrieval-friendly keywords.
 - `status`: `draft`, `active`, `review`, `deprecated`, or `archived`.
@@ -416,7 +416,7 @@ indexing, validation, sidecars, and retrieval flow are functioning.
 - `health`: repair metadata and index/graph state with `validate`, `set`,
   `unset`, `refresh`, and `index` (health absorbed frontmatter-guard and
   maintenance).
-- `ingest`, `media-ingest`, `meeting-ingestion`: make filed source assets
+- `ingest`, `media-ingest`, `conversation-ingestion`: make filed source assets
   discoverable with sidecars.
 - `query`: use `search`, `resolve`, and `context` as the local retrieval
   substrate (query absorbed search-modes, source-router, and graph-ops; see

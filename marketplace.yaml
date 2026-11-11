@@ -80,8 +80,8 @@ plugins:
   - name: lead-analyst
     displayName: Lead Analyst
     path: plugins/lead-analyst
-    description: Senior analyst workflows for intake, source inventory, planning, metric contracts, lineage, SQL review, diagnostics, briefs, dashboard work, forecasting, reviews, executive readouts, and decision logs.
-    version: 0.1.1
+    description: Senior analyst workflows for intake, planning, metric contracts and reconciliation, SQL review, diagnostics, forecasting, reproducible handoffs, executive readouts, and decision logs.
+    version: 0.2.1
     homepage: https://github.com/weisberg/agile_agentic_analytics/tree/main/plugins/lead-analyst
     repository: https://github.com/weisberg/agile_agentic_analytics
     keywords:
@@ -91,6 +91,8 @@ plugins:
       - analysis-planning
       - metric-contract
       - metric-lineage
+      - metric-reconciliation
+      - analysis-handoff
       - data-quality
       - sql-review
       - eda
@@ -117,7 +119,7 @@ plugins:
     codex:
       interface:
         shortDescription: Plan, audit, and communicate decision-ready analytics work.
-        longDescription: Lead Analyst packages senior analytics workflows for scoping questions, defining metrics, auditing evidence, producing briefs, and supporting executive decisions.
+        longDescription: Lead Analyst packages senior analytics workflows for scoping questions, defining and reconciling metrics, auditing evidence, handing off reproducible SQL analyses, and supporting executive decisions.
     claude:
       defaultEnabled: true
       strict: true
@@ -126,7 +128,7 @@ plugins:
     displayName: A/B Testing
     path: plugins/ab-testing
     description: Design, analyze, and review A/B tests with statistical rigor.
-    version: 1.0.1
+    version: 1.0.2
     homepage: https://github.com/weisberg/agile_agentic_analytics/tree/main/plugins/ab-testing
     repository: https://github.com/weisberg/agile_agentic_analytics
     keywords:
@@ -157,7 +159,7 @@ plugins:
     displayName: Marketing Analytics
     path: plugins/marketing-analytics
     description: Sixteen interconnected marketing analytics skills for data extraction, attribution, experimentation, paid media, reporting, CLV, segmentation, funnels, email, web analytics, SEO, CRM, social, competitive intel, VoC, and compliance review.
-    version: 1.1.0
+    version: 1.2.1
     homepage: https://github.com/weisberg/agile_agentic_analytics/tree/main/plugins/marketing-analytics
     repository: https://github.com/weisberg/agile_agentic_analytics
     keywords:
@@ -193,7 +195,7 @@ plugins:
     codex:
       interface:
         shortDescription: Run marketing analytics workflows across channels and lifecycle stages.
-        longDescription: Marketing Analytics packages linked workflows for data extraction, attribution, experiments, paid media, reporting, CLV, segmentation, funnels, email, web, SEO, CRM, social, VoC, and compliance review.
+        longDescription: Marketing Analytics packages linked workflows for data extraction, attribution, experiments, paid media, reporting, CLV, segmentation, linked conversion journeys, aggregate funnel health scorecards, email, web, SEO, CRM, social, VoC, and compliance review.
     claude:
       defaultEnabled: true
       strict: true
@@ -202,7 +204,7 @@ plugins:
     displayName: Experimentation
     path: plugins/experimentation
     description: Regulated, low-velocity, high-trust experimentation workflows for design, analysis, decision governance, email incrementality, operating models, and executive evidence briefs.
-    version: 1.0.1
+    version: 1.0.3
     homepage: https://github.com/weisberg/agile_agentic_analytics/tree/main/plugins/experimentation
     repository: https://github.com/weisberg/agile_agentic_analytics
     keywords:
@@ -273,7 +275,7 @@ plugins:
     displayName: Knowledge Base
     path: plugins/knowledge-base
     description: Knowledge base workflows for capturing, organizing, retrieving, and maintaining reusable domain knowledge.
-    version: 0.3.1
+    version: 0.4.0
     homepage: https://github.com/weisberg/agile_agentic_analytics/tree/main/plugins/knowledge-base
     repository: https://github.com/weisberg/agile_agentic_analytics
     keywords:
@@ -335,7 +337,7 @@ plugins:
     displayName: Product Manager
     path: plugins/product-manager
     description: Product management toolkit for authoring PRDs and turning them into executable, agent-ready implementation plans.
-    version: 0.1.1
+    version: 0.1.3
     homepage: https://github.com/weisberg/agile_agentic_analytics/tree/main/plugins/product-manager
     repository: https://github.com/weisberg/agile_agentic_analytics
     keywords:

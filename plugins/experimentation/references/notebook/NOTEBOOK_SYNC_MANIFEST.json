@@ -12,8 +12,8 @@
     {
       "source": "01. Experimentation in Regulated Finance.md",
       "target": "01. Experimentation in Regulated Finance.md",
-      "sha256": "c3c813abc0e3087b83400fe15a4a3fd48a3b757226a59b1b4f56448c319f22f2",
-      "bytes": 564823
+      "sha256": "306d3bc8c74280d5f84e304f8bfbbb45e1d80f58b0295b30027f08e1bd2a81ce",
+      "bytes": 564810
     },
     {
       "source": "02. When Is an Experiment Done - Decision Thresholds Beyond Statistical Significance.md",
@@ -24,8 +24,8 @@
     {
       "source": "02c. When Is an Experiment Done -Decision Thresholds Beyond Statistical Significance.md",
       "target": "02c. When Is an Experiment Done - Decision Thresholds Beyond Statistical Significance.md",
-      "sha256": "bb0ec7487e580d920ccc44c24bd53a97c4928b4b6726d03ff583b1ca67d5fd3a",
-      "bytes": 233359
+      "sha256": "fcf01976e7b4a9243ca1c24dfa2454d220c8afa5db589f87a2924f9d6a25259c",
+      "bytes": 233175
     },
     {
       "source": "02g. When Is an Experiment Done - Decision Thresholds Beyond Statistical Significance.docx.md",
@@ -48,20 +48,20 @@
     {
       "source": "03c. The Role of Null Results in Mature Experimentation Programs.md",
       "target": "03c. The Role of Null Results in Mature Experimentation Programs.md",
-      "sha256": "2842bfd7204a24fe29acd0b36c81b15e1ace5b8918a9a02d6f839a10c924aa39",
-      "bytes": 41544
+      "sha256": "7323c7a427ff59b786927e07ee1babf3a1e035484dc94fcbba3bec2a2058aa5a",
+      "bytes": 41482
     },
     {
       "source": "03g. The Role of Null Results in Mature Experimentation Programs.md",
       "target": "03g. The Role of Null Results in Mature Experimentation Programs.md",
-      "sha256": "50b9d08b7b55fd28ca5a4048d75c5fd7a51848b56402e0746f376c0ea7075a08",
-      "bytes": 807662
+      "sha256": "77fbc8101d7f78244707b637a22d8c8ec1389f74e9965a9e456a4ca99298dfe1",
+      "bytes": 807654
     },
     {
       "source": "03m. The Role of Null Results in Mature Experimentation Programs.md",
       "target": "03m. The Role of Null Results in Mature Experimentation Programs.md",
-      "sha256": "00fdb63de817273385917a9b3abf65eb585268135a76b1f3c3e63fa528076d3c",
-      "bytes": 68048
+      "sha256": "1fdd69f82c3f586f40ab145f9301285cbff8056846f5edf1c1093c574c09da01",
+      "bytes": 68027
     },
     {
       "source": "04. Power, MDE, and Practical Feasibility in Low-Velocity Channels.md",
@@ -72,8 +72,8 @@
     {
       "source": "05. Sequential Testing Methods in Business Experiments.md",
       "target": "05. Sequential Testing Methods in Business Experiments.md",
-      "sha256": "6e5eeff1e02840903468d65504c4bc6db4fb219895b8ce300359f614720bbb81",
-      "bytes": 400657
+      "sha256": "d1d5e86e95a432987f594dbc274be71cd8e62bd9e6bd236ab357871d0dd86809",
+      "bytes": 108723
     },
     {
       "source": "06. Variance Reduction Techniques_ CUPED, CUPAC, and Beyond.md",
@@ -96,8 +96,8 @@
     {
       "source": "09. Measuring Incrementality in Email Marketing.md",
       "target": "09. Measuring Incrementality in Email Marketing.md",
-      "sha256": "c61349c2053d4d89f1a76158ce723fe3d50ba16cb10daf43e99af6ea9166ee35",
-      "bytes": 797619
+      "sha256": "4ac8039dcfce97bbd8bd6e260d0ebfdee6b8a05ac6d5e0d8441ca836a81a4433",
+      "bytes": 797601
     },
     {
       "source": "10. Email Fatigue, Frequency, and Long-Term Effects.md",
@@ -126,8 +126,8 @@
     {
       "source": "14. Building an Experimentation Operating Model.md",
       "target": "14. Building an Experimentation Operating Model.md",
-      "sha256": "27a9f83272dce9f3f7dae3043b39d804ebdf9dcf7cb58725b9e6cf5072e922a3",
-      "bytes": 599003
+      "sha256": "f2ed36611e8ad5a72be9a1111c1a4665a9301f657e9e62b49814e9eeda913741",
+      "bytes": 598961
     },
     {
       "source": "15. Experimentation Metrics That Align with Business Strategy.md",
@@ -138,26 +138,26 @@
     {
       "source": "16. Communicating Experiment Results to Senior Stakeholders.md",
       "target": "16. Communicating Experiment Results to Senior Stakeholders.md",
-      "sha256": "6c782e86069db65647a23619501d00be96f9c980c3304d360559a0f48dc22af2",
-      "bytes": 584309
+      "sha256": "84a9fb9ebd5ecc2db9f612e05eb3c131ff976b1f28d72eccc0b195c433071ea0",
+      "bytes": 584290
     },
     {
       "source": "17. Experimentation, Trust, and Consumer Perception.md",
       "target": "17. Experimentation, Trust, and Consumer Perception.md",
-      "sha256": "592a8d89091694d0ea922b3f753215952b5c22b7f908425b4fcaaed7cb68a0d7",
-      "bytes": 482373
+      "sha256": "beb9fdc33ade9e77f350120c04743ebfb67bc787109dabcbd506733550d30152",
+      "bytes": 2888
     },
     {
       "source": "18. Legal and Compliance Considerations in Marketing Experiments.md",
       "target": "18. Legal and Compliance Considerations in Marketing Experiments.md",
-      "sha256": "1d5d2c30621111f49ce4ca9e49608901d93d717de03acd535d4c6077085a19ec",
-      "bytes": 658074
+      "sha256": "52117a8a97f2408b90b9419e87571bc6cf6d04f3b674f674e1c1f1585d31b8aa",
+      "bytes": 658011
     },
     {
       "source": "19. Unified Measurement_ How Experiments Fit with MMM and Attribution.md",
       "target": "19. Unified Measurement_ How Experiments Fit with MMM and Attribution.md",
-      "sha256": "f7128307c7702b0367ae00c509b4906802e6d04b03085af01b700869b4c0998b",
-      "bytes": 737478
+      "sha256": "a97bd8448012d199de7fc932b6e42f909a389eec677263d183020abd04d6fcd0",
+      "bytes": 737482
     },
     {
       "source": "20. The Future of Experimentation in Marketing (2025–2030).md",
@@ -174,8 +174,8 @@
     {
       "source": "21c. From Holdouts to Experimentation - The First-Year Maturity Curve.md",
       "target": "21c. From Holdouts to Experimentation - The First-Year Maturity Curve.md",
-      "sha256": "8e93ca79c4b8df474c2afcceeafc6f45599b07b6493a6bbf2770a6c26a0de24b",
-      "bytes": 122549
+      "sha256": "45225ab55efd9525179b021d8118dc6854a09874b0f4db02dcb9c77cd82e6bc6",
+      "bytes": 122492
     },
     {
       "source": "21g. From Holdouts to Experimentation_ The First-Year Maturity Curve.md",
@@ -186,14 +186,14 @@
     {
       "source": "21m. From Holdouts to Experimentation - The First-Year Maturity Curve.md",
       "target": "21m. From Holdouts to Experimentation - The First-Year Maturity Curve.md",
-      "sha256": "9192805080aaf32ea636416e4017ce9f98030d6abd6df0eca575fdd8cb22e8e3",
-      "bytes": 67358
+      "sha256": "ca36b7feed2cd8e6d4a46296926908af25f50e64a0fa66c9d73c025ac19d777d",
+      "bytes": 67302
     },
     {
       "source": "22. Designing “Safe First Experiments” in High-Trust Organizations.md",
       "target": "22. Designing “Safe First Experiments” in High-Trust Organizations.md",
-      "sha256": "42b6408091550ac8f9a192fc32066c8bef222020f5e94fa2d73f197a62646f34",
-      "bytes": 456001
+      "sha256": "7a0066bd0c071ab0ee258002a11f31da16624b67b167ee008aacea8e7bc0fae3",
+      "bytes": 449662
     },
     {
       "source": "23. What Can Be Learned in the First 48 Hours of an Experiment.md",
@@ -204,8 +204,8 @@
     {
       "source": "23c. What Can Be Learned in the First 48 Hours of an Experiment.md",
       "target": "23c. What Can Be Learned in the First 48 Hours of an Experiment.md",
-      "sha256": "555c7ae11e71cbfa435de13c617c5faabb12ddeb201f32d7a29736d0eb3323b1",
-      "bytes": 136655
+      "sha256": "44a2d82240668e1325dc0a755aaf977350f0d8f79d8b27b244613396668326d2",
+      "bytes": 136337
     },
     {
       "source": "23g. What Can Be Learned in the First 48 Hours of an Experiment.md",

@@ -27,7 +27,7 @@
 |-------|---------|-------------|
 | CLV Modeling | `/marketing-analytics:clv-modeling` | BG/NBD, Gamma-Gamma, Bayesian CLV with confidence intervals |
 | Audience Segmentation | `/marketing-analytics:audience-segmentation` | RFM scoring, K-Means/DBSCAN clustering, cohort retention |
-| Funnel Analysis | `/marketing-analytics:funnel-analysis` | Multi-step funnels, bottleneck identification, revenue impact |
+| Funnel Analysis | `/marketing-analytics:funnel-analysis` | Linked conversion journeys, bottleneck identification, revenue impact, and aggregate stage health scorecards |
 | Email Analytics | `/marketing-analytics:email-analytics` | Deliverability, engagement (post-iOS 15), send-time optimization |
 | Web Analytics | `/marketing-analytics:web-analytics` | GA4 extraction, behavioral patterns, predictive audiences |
 | SEO & Content | `/marketing-analytics:seo-content` | Search Console, keyword tracking, AI search optimization (GEO) |

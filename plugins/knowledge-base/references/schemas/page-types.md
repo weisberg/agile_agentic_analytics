@@ -27,7 +27,7 @@ related: []
 | `person` | `people/` | State, Timeline, Relationships, See Also |
 | `company` | `companies/` | State, Timeline, People, Relationships, See Also |
 | `concept` | `concepts/` | State, Evidence, Examples, See Also |
-| `meeting` | `meetings/` | Summary, Decisions, Action Items, Entities, Sources |
+| `conversation` | `conversations/` | Summary, Decisions, Action Items, Entities, Sources |
 | `source` | `sources/` | Source Metadata, Extracted Claims, Raw Source |
 | `original` | `originals/` | Exact Wording, Context, Related Concepts |
 | `report` | `reports/` | Question, Sources, Findings, Repro Notes |

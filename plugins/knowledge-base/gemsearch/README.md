@@ -50,12 +50,12 @@ directory. The bundled macOS profile is the supported M3 installation path.
 Always choose an explicit root. It need not be a vault or have frontmatter.
 
 ```bash
-gemsearch index --root "$HOME/Documents/Meetings" --dry-run
-gemsearch index --root "$HOME/Documents/Meetings" --exclude 'archive/**'
-gemsearch search 'decisions about retention experiments' --root "$HOME/Documents/Meetings"
-gemsearch search 'renewal_risk' --root "$HOME/Documents/Meetings" --mode lexical
-gemsearch search 'customer churn warning signs' --root "$HOME/Documents/Meetings" --mode semantic --limit 5
-gemsearch status --root "$HOME/Documents/Meetings"
+gemsearch index --root "./research-notes" --dry-run
+gemsearch index --root "./research-notes" --exclude 'archive/**'
+gemsearch search 'decisions about retention experiments' --root "./research-notes"
+gemsearch search 'renewal_risk' --root "./research-notes" --mode lexical
+gemsearch search 'customer churn warning signs' --root "./research-notes" --mode semantic --limit 5
+gemsearch status --root "./research-notes"
 ```
 
 Commands emit JSON. Exit codes: 0 success, 1 command/inference error, 2 partial

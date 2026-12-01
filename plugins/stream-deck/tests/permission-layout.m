@@ -61,5 +61,30 @@ int main(void) { @autoreleasepool {
     usleep(750000); feedKey(bridge,0,NO);
     CHECK([decision(bridge,rid) isEqual:@"pending"]);
     puts("permission display: no pre-frame denial/approval, fresh press after all-up, session changes invalidate holds");
+
+    Bridge *controls=[[Bridge alloc] initWithSimulation:YES permissions:NO serial:@""];
+    [controls handle:@{@"op":@"exchange",@"session_id":@"a",@"mod":@YES,@"turn_id":@"turn-a"}];
+    [controls handle:@{@"op":@"exchange",@"session_id":@"b",@"mod":@YES,@"turn_id":@"turn-b"}];
+    [controls tick];
+    [controls handle:@{@"op":@"select",@"session_id":@"b"}];
+    feedKey(controls,3,YES); feedKey(controls,3,NO);
+    CHECK(([[controls handle:@{@"op":@"exchange",@"session_id":@"b",@"mod":@YES,@"turn_id":@"turn-b"}][@"actions"] count]==0));
+    usleep(250000); [controls tick];
+    feedKey(controls,3,YES); feedKey(controls,3,NO);
+    CHECK(([[controls handle:@{@"op":@"exchange",@"session_id":@"b",@"mod":@YES,@"turn_id":@"turn-b"}][@"actions"] count]==1));
+    feedKey(controls,2,YES); feedKey(controls,2,NO); // New workflow page isn't displayed yet.
+    feedKey(controls,4,YES); feedKey(controls,4,NO);
+    CHECK(([[controls handle:@{@"op":@"exchange",@"session_id":@"b",@"mod":@YES}][@"actions"] count]==0));
+    usleep(250000); [controls tick];
+    feedKey(controls,4,YES); feedKey(controls,4,NO);
+    CHECK(([[controls handle:@{@"op":@"exchange",@"session_id":@"b",@"mod":@YES}][@"actions"] count]==1));
+    NSDictionary *push=@{@"kind":@"push",@"values":@[@1,@0,@0,@0]};
+    [controls input:push];
+    [controls syncControlLevels:@{@"kind":@"push",@"values":@[@0,@0,@0,@0]}]; // Release discarded during repaint.
+    usleep(250000); [controls tick];
+    CHECK([[controls handle:@{@"op":@"status"}][@"selected"] isEqual:@"a"]);
+    [controls input:push];
+    CHECK([[controls handle:@{@"op":@"status"}][@"selected"] isEqual:@"b"]);
+    puts("normal controls: STOP/workflow keys require the displayed session/page; discarded dial releases rearm the next press");
     return 0;
 } }

@@ -86,3 +86,8 @@ pre-frame approval holds, and switching away and back during a hold. A successfu
 PostToolUse hook clears waiting status; duplicate HID usage entries are selected
 by distinct device path. The universal helper and its source/binary checksums
 were rebuilt after these repairs.
+
+Second-pass regressions also check that ordinary STOP and workflow controls cannot
+act on a selected session/page before that frame is displayed. Queued dial push
+and release reports preserve control levels without replaying navigation or
+prompt actions, so the next fresh dial press remains usable.

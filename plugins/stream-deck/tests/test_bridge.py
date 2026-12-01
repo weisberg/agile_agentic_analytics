@@ -49,7 +49,7 @@ class BridgeTests(unittest.TestCase):
         return result
 
     def session(self, sid="a", mod=True):
-        return self.rpc(
+        reply = self.rpc(
             {
                 "op": "exchange",
                 "session_id": sid,
@@ -58,6 +58,16 @@ class BridgeTests(unittest.TestCase):
                 "usage": {"context": 65, "cost": 1.2},
             }
         )
+        self.wait_frame()
+        return reply
+
+    def wait_frame(self):
+        for _ in range(100):
+            status = self.rpc({"op": "status"})
+            if status["display_current"]:
+                return status
+            time.sleep(0.02)
+        self.fail("Control frame did not finish displaying")
 
     def key(self, index, down):
         report = [1, 0, 8, 0] + [int(i == index and down) for i in range(8)]
@@ -203,6 +213,7 @@ class BridgeTests(unittest.TestCase):
 
     def test_stop_queue_binds_the_heartbeat_turn(self):
         self.rpc({"op": "exchange", "session_id": "a", "mod": True, "turn_id": "old-turn"})
+        self.wait_frame()
         self.key(3, True)
         self.key(3, False)
         reply = self.rpc({"op": "exchange", "session_id": "a", "mod": True, "turn_id": "new-turn"})

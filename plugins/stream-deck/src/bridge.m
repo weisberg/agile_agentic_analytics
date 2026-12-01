@@ -152,7 +152,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
     NSMutableDictionary<NSString *,NSMutableArray *> *actions;
     NSMutableDictionary<NSString *,NSMutableDictionary *> *requests;
     NSArray *pages;
-    NSInteger page, brightness, choice;
+    NSInteger page, brightness, choice, displayedPage, displayedChoice;
     NSMutableDictionary *held;
     NSMutableSet<NSNumber *> *physicalKeys;
     NSString *displayedRequest, *displayedSession;
@@ -210,7 +210,13 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
     if (current==NSNotFound) current=0;
     [self selectSession:ids[(current+delta%((NSInteger)ids.count)+(NSInteger)ids.count)%((NSInteger)ids.count)]];
 }
+- (BOOL)frameCurrent {
+    NSDictionary *p=[self pending];
+    return displayValid && [displayedSession isEqual:selected?:@""] &&
+        [displayedRequest isEqual:p[@"id"]?:@""] && (p || (displayedPage==page && displayedChoice==choice));
+}
 - (void)queue:(NSString *)kind text:(NSString *)text {
+    if (![self frameCurrent] || [self pending]) return;
     NSMutableDictionary *s=[self active];
     if (![s[@"mod"] boolValue] || now()-[s[@"heartbeat"] doubleValue]>8) { errorText=@"Select a live Mod session"; dirty=YES; return; }
     if (!actions[selected]) actions[selected]=[NSMutableArray array];
@@ -227,9 +233,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
     if (down) [physicalKeys addObject:@(key)]; else [physicalKeys removeObject:@(key)];
     if (wasDown==down) return;
     NSMutableDictionary *p=[self pending];
-    BOOL ready=displayValid && [displayedRequest isEqual:p[@"id"]?:@""] &&
-        [displayedSession isEqual:selected?:@""] && permissionArmed;
-    if ((p && !ready) || (!p && displayedRequest.length)) { [held removeObjectForKey:k]; return; }
+    if (![self frameCurrent] || (p && !permissionArmed)) { [held removeObjectForKey:k]; return; }
     if (down) {
         if (held[k]) return;
         held[k]=@{ @"at":@(now()), @"request":p[@"id"]?:@"", @"session":selected?:@"" };
@@ -324,6 +328,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
         @"page":pages[page][@"name"], @"brightness":@(brightness), @"sessions":ss,
         @"pending":p?:@{}, @"error":errorText?:@"", @"reports_written":@(written),
         @"displayed_request":displayedRequest?:@"", @"displayed_session":displayedSession?:@"",
+        @"display_current":@([self frameCurrent]),
         @"permission_armed":@(p && permissionArmed && displayValid &&
             [displayedRequest isEqual:p[@"id"]] && [displayedSession isEqual:selected]) };
 }
@@ -418,10 +423,17 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
     }
     lastImages[cacheKey]=jpeg; return YES;
 }
-- (void)syncKeyLevels:(NSDictionary *)event {
-    if (![event[@"kind"] isEqual:@"keys"]) return;
-    [physicalKeys removeAllObjects]; NSArray *values=event[@"values"];
-    for (NSUInteger key=0;key<values.count;key++) if ([values[key] boolValue]) [physicalKeys addObject:@(key)];
+- (void)syncControlLevels:(NSDictionary *)event {
+    NSArray *values=event[@"values"];
+    if ([event[@"kind"] isEqual:@"keys"]) {
+        [physicalKeys removeAllObjects];
+        for (NSUInteger key=0;key<values.count;key++) if ([values[key] boolValue]) [physicalKeys addObject:@(key)];
+    } else if ([event[@"kind"] isEqual:@"push"]) {
+        for (NSUInteger dial=0;dial<values.count;dial++) {
+            NSString *key=[NSString stringWithFormat:@"dial-%lu",(unsigned long)dial];
+            if ([values[dial] boolValue]) held[key]=@YES; else [held removeObjectForKey:key];
+        }
+    }
 }
 - (BOOL)discardQueuedInput {
     if (!device) return YES;
@@ -432,7 +444,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
         int n=hid_read_timeout(device,buf,sizeof(buf),0);
         if (n<0) { [self disconnect]; return NO; }
         if (!n) return YES;
-        [self syncKeyLevels:SDDecode(model,[NSData dataWithBytes:buf length:n])];
+        [self syncControlLevels:SDDecode(model,[NSData dataWithBytes:buf length:n])];
     }
     return NO; // A flooded queue never arms permissions.
 }
@@ -441,7 +453,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
     lastPaint=now(); pulse=now(); dirty=NO;
     NSMutableDictionary *s=[self active], *p=[self pending];
     NSString *requestID=p[@"id"]?:@"", *sessionID=selected?:@"";
-    BOOL frameChanged=!displayValid || ![displayedRequest isEqual:requestID] || ![displayedSession isEqual:sessionID];
+    BOOL frameChanged=![self frameCurrent];
     if (frameChanged) [self invalidatePermissionFrame];
     NSString *state=s[@"status"]?:@"offline";
     NSColor *color=[NSColor colorWithSRGBRed:0.12 green:0.2 blue:0.28 alpha:1];
@@ -482,6 +494,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
         BOOL drained=[self discardQueuedInput];
         if (!model) return;
         displayedRequest=requestID; displayedSession=sessionID; displayValid=drained;
+        displayedPage=page; displayedChoice=choice;
         permissionArmed=p && drained && !physicalKeys.count;
         dirty=!drained;
     }

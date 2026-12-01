@@ -1,0 +1,49 @@
+name: Stream Deck
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/stream-deck.yml"
+      - "plugins/stream-deck/**"
+      - "marketplace.yaml"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/stream-deck.yml"
+      - "plugins/stream-deck/**"
+      - "marketplace.yaml"
+
+permissions:
+  contents: read
+
+jobs:
+  native-and-mods:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install marketplace tooling and pinned Claude test host
+        run: |
+          npm ci
+          npm install --global @anthropic-ai/claude-code@2.1.333
+      - name: Test bundled native helper and offline installation
+        run: bash plugins/stream-deck/scripts-test.sh
+      - name: Validate Claude Mod and run official tests
+        run: |
+          claude --version
+          claude plugin validate plugins/stream-deck --strict
+          claude plugin test plugins/stream-deck
+      - name: Validate both marketplace surfaces
+        run: |
+          npm run render:check
+          npm run validate
+          python3 plugins/plugin-manager/skills/plugin-health/scripts/plugin_audit.py --plugin stream-deck --strict-sections --json

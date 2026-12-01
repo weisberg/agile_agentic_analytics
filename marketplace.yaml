@@ -30,6 +30,32 @@ defaults:
     minVersion: "2.1.154"
 
 plugins:
+  - name: stream-deck
+    displayName: Stream Deck
+    path: plugins/stream-deck
+    description: Direct USB Stream Deck controls for macOS Claude Code terminals, with native hooks, Claude Mods, session status, workflow drafts, dials, and optional physical permission responses. No Elgato software required.
+    version: 0.1.0
+    homepage: https://github.com/weisberg/agile_agentic_analytics/tree/main/plugins/stream-deck
+    repository: https://github.com/weisberg/agile_agentic_analytics
+    keywords: [stream-deck, elgato, macos, usb-hid, claude-mods, hooks, control-surface, offline]
+    capabilities: [Read, Write]
+    defaultPrompt:
+      - Help me set up and customize direct USB Stream Deck controls for Claude Code on macOS.
+    components:
+      skills: true
+      hooks: true
+      mcp: false
+      apps: false
+      agents: false
+    codex:
+      interface:
+        shortDescription: Set up direct USB Stream Deck controls for Claude Code.
+        longDescription: Native macOS Stream Deck bridge with bundled HIDAPI and a universal executable. The shared setup skill and diagnostics work in Codex; interactive controls and Mods run in Claude Code terminal sessions.
+    claude:
+      minVersion: "2.1.287"
+      defaultEnabled: true
+      strict: true
+
   - name: plugin-manager
     displayName: Plugin Manager
     path: plugins/plugin-manager

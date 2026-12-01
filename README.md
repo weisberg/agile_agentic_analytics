@@ -59,6 +59,20 @@ Do not hand-edit generated marketplace or manifest JSON. Edit
 
 ## Available Plugins
 
+### Stream Deck
+
+**Install:** `/plugin install stream-deck@agile-agentic-analytics`
+
+Control macOS Claude Code terminal sessions directly from USB Stream Deck hardware,
+without Elgato software. Includes bundled native HIDAPI, Claude lifecycle hooks and
+Mods, session status and targeting, workflow drafts, dial/touch controls, and
+optional physical permission responses. Requires Claude Code 2.1.287+ for Mods.
+
+Start with `/stream-deck:stream-deck`, then `/deck-connect`. See the
+[Stream Deck README](plugins/stream-deck/README.md) for supported models, offline
+setup, and hardware-validation limits. Codex exposes setup and diagnostics;
+interactive controls run in Claude Code.
+
 ### Plugin Manager
 
 **Install:** `/plugin install plugin-manager@agile-agentic-analytics`

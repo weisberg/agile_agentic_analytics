@@ -1,0 +1,57 @@
+{
+  "task": "Direct USB Stream Deck plugin for macOS Claude Code",
+  "tier": "T3",
+  "gates": [
+    {
+      "id": "native-and-offline",
+      "type": "command",
+      "cmd": "bash plugins/stream-deck/scripts-test.sh",
+      "desc": "Production protocol/layout checks, native integration, offline cache, checksums and signature",
+      "timeout": 120
+    },
+    {
+      "id": "claude-mod",
+      "type": "command",
+      "cmd": "\"${CLAUDE_MODS_CLI:-claude}\" plugin test plugins/stream-deck",
+      "desc": "Official offline Claude Mod behavior tests",
+      "timeout": 60
+    },
+    {
+      "id": "render",
+      "type": "command",
+      "cmd": "npm run render:check",
+      "desc": "Both generated harness catalogs and manifests are current"
+    },
+    {
+      "id": "structure",
+      "type": "command",
+      "cmd": "npm run validate",
+      "desc": "Repository schemas and shared skill frontmatter pass"
+    },
+    {
+      "id": "claude-smoke",
+      "type": "command",
+      "cmd": "PATH=\"$(dirname \"${CLAUDE_MODS_CLI:-$(command -v claude)}\"):$PATH\" ./scripts/smoke-claude.sh",
+      "desc": "Strict validation of marketplace and all Claude plugins",
+      "timeout": 120
+    },
+    {
+      "id": "codex-smoke",
+      "type": "command",
+      "cmd": "./scripts/smoke-codex.sh",
+      "desc": "Codex structural smoke passes"
+    },
+    {
+      "id": "plugin-health",
+      "type": "command",
+      "cmd": "python3 plugins/plugin-manager/skills/plugin-health/scripts/plugin_audit.py --plugin stream-deck --strict-sections --json",
+      "desc": "Plugin packaging and shared skill conventions pass"
+    },
+    {
+      "id": "diff-format",
+      "type": "command",
+      "cmd": "git diff --check",
+      "desc": "No whitespace errors in tracked changes"
+    }
+  ]
+}

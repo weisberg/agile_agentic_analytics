@@ -1,0 +1,25 @@
+{
+  "name": "stream-deck",
+  "displayName": "Stream Deck",
+  "version": "0.1.0",
+  "description": "Direct USB Stream Deck controls for macOS Claude Code terminals, with native hooks, Claude Mods, session status, workflow drafts, dials, and optional physical permission responses. No Elgato software required.",
+  "author": {
+    "name": "Brian Weisberg"
+  },
+  "homepage": "https://github.com/weisberg/agile_agentic_analytics/tree/main/plugins/stream-deck",
+  "repository": "https://github.com/weisberg/agile_agentic_analytics",
+  "license": "MIT",
+  "keywords": [
+    "stream-deck",
+    "elgato",
+    "macos",
+    "usb-hid",
+    "claude-mods",
+    "hooks",
+    "control-surface",
+    "offline"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "defaultEnabled": true
+}

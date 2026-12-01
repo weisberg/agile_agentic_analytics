@@ -54,6 +54,8 @@ all = [
 ]
 
 [tool.ruff]
+# Preserve pinned third-party protocol snapshots exactly as distributed.
+extend-exclude = ["plugins/stream-deck/vendor"]
 line-length = 120
 target-version = "py310"
 

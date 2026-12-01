@@ -24,6 +24,7 @@ Tracked top-level paths in this repository (run `git ls-files | awk -F/ '{print 
 | `templates/skills/` | Reusable skill component pattern library. |
 | `templates/skills/catalogs/01-core-runtime.md` … `12-safety-utility-setup.md` | Type-based component catalogs (12 files, components 1-101). |
 | `plugins/` | Distributable plugins. One subdirectory per plugin. |
+| `plugins/stream-deck/` | Direct USB macOS Stream Deck bridge, Claude hooks/Mods, bundled HIDAPI, and setup/diagnostics skill. |
 | `plugins/ab-testing/` | A/B testing plugin (`agents/`, `skills/{analyze-results, design-experiment, experiment-report, review-experiment, sample-size}`). |
 | `plugins/experimentation/` | Experimentation plugin (`agents/`, `references/`, `skills/{advanced-experiment-analysis, compliance-trust-review, early-signal-monitoring, email-incrementality, executive-evidence-brief, experiment-decision-review, experiment-operating-model, measurement-integration, null-results-knowledge-base, personalization-governance, power-duration-planning, safe-experiment-design}`). |
 | `plugins/marketing-analytics/` | Marketing analytics portfolio (`shared/{definitions, schemas, utils}`, `skills/{attribution-analysis, audience-segmentation, clv-modeling, competitive-intel, compliance-review, crm-lead-scoring, email-analytics, experimentation, funnel-analysis, paid-media, reporting, seo-content, social-analytics, voc-analytics, web-analytics}`). |
@@ -262,6 +263,14 @@ Requirements:
 - Version resolution prefers `plugin.json` `version`, then marketplace entry `version`, then git commit SHA. If `version` is set, users only receive updates when it is bumped. Omit explicit versions for fast-moving internal plugins that should update on every commit.
 
 ## Plugins
+
+### stream-deck
+
+Direct USB controls for macOS Claude Code terminal sessions, with a bundled
+universal native helper, lifecycle hooks, and a Claude Mod. Start with
+`/stream-deck:stream-deck`, then `/deck-connect`; see the plugin README for
+supported hardware, offline setup, and validation limits. Codex exposes setup
+and diagnostics only.
 
 ### plugin-manager
 

@@ -5,6 +5,18 @@
   },
   "plugins": [
     {
+      "name": "stream-deck",
+      "source": {
+        "source": "local",
+        "path": "./plugins/stream-deck"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
       "name": "plugin-manager",
       "source": {
         "source": "local",

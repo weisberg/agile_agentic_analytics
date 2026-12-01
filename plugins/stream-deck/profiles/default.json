@@ -1,0 +1,38 @@
+{
+  "pages": [
+    {"name": "Build", "actions": [
+      {"label": "PLAN", "text": "Inspect the current task and code. Propose the smallest implementation plan with concrete verification steps before editing."},
+      {"label": "TEST", "text": "Run the checks appropriate to our current changes. Diagnose failures and report what actually passed, failed, or could not run."},
+      {"label": "DIFF", "text": "Review the current diff for correctness, edge cases, unintended behavior changes, and missing verification. Prioritize concrete defects with file locations."},
+      {"label": "NEXT", "text": "Continue the agreed task from the current state. Resolve the next incomplete step and verify its result."},
+      {"label": "EXPLAIN", "text": "Explain the current code change and its tradeoffs using the relevant files and one concrete example."},
+      {"label": "CHECKPOINT", "text": "Write a concise task checkpoint: objective, constraints, decisions, completed work, exact verification results, open issues, and next action."},
+      {"label": "SMALLER", "text": "Review whether the current proposed change can be smaller while satisfying the original request. Identify unnecessary changes before making any further edits."},
+      {"label": "HANDOFF", "text": "Prepare a reviewable handoff of the current work, including the change, verification evidence, limitations, and remaining steps. Do not publish or merge anything."}
+    ]},
+    {"name": "Challenge", "actions": [
+      {"label": "RED TEAM", "text": "Attack the current solution. Identify three concrete failure mechanisms, test the checkable ones, and report evidence rather than generic concerns."},
+      {"label": "SECURITY", "text": "Review the current diff for concrete security defects at trust boundaries, process invocation, authorization, data handling, and dependency loading. Give actionable findings."},
+      {"label": "INVARIANTS", "text": "List the behavior and data invariants the current change must preserve. Check them against the implementation and report any violations."},
+      {"label": "EDGE CASES", "text": "Identify and verify the highest impact edge cases for the current change, including invalid inputs, unavailable dependencies, cancellation, and retries."},
+      {"label": "EVIDENCE", "text": "Audit our current conclusions. Separate directly verified facts, inferences, and unknowns, and resolve the most important unsupported claim."},
+      {"label": "ROLLBACK", "text": "Describe a concrete rollback and recovery procedure for the proposed change. Identify what state or data would need preservation."}
+    ]},
+    {"name": "Think", "actions": [
+      {"label": "TEACH", "text": "Teach me the mechanism we are currently working on, using an example from this repository and making the non-obvious tradeoffs explicit."},
+      {"label": "ALTERNATIVE", "text": "Compare two credible approaches to the current problem. State the discriminating evidence, costs, and the conditions under which each wins."},
+      {"label": "ASSUMPTIONS", "text": "Identify the load-bearing assumptions behind our current approach. Verify them where possible and label the unresolved ones."},
+      {"label": "DEBUG", "text": "State competing hypotheses for the current failure and run the smallest discriminating check before changing code."},
+      {"label": "MAP", "text": "Map the relevant components and data flow for our current task. Include concrete entry points and the important trust boundaries."},
+      {"label": "DECISION", "text": "Draft a concise decision record for the current approach: context, alternatives, choice, evidence, consequences, and revisit conditions."}
+    ]},
+    {"name": "Ship", "actions": [
+      {"label": "REVIEW", "text": "Perform a final review of the current changes against the original request. Check scope, correctness, documentation, and verification evidence."},
+      {"label": "PR DRAFT", "text": "Draft a pull request title and description for the current implementation. Lead with the problem and resulting behavior, then relevant validation and limitations. Do not create or publish the PR."},
+      {"label": "RELEASE", "text": "Prepare a release readiness assessment for these changes with concrete blockers, verification evidence, and any versioning or migration requirements."},
+      {"label": "RESUME", "text": "Summarize where this task stands and identify the next concrete action from the available checkpoint and repository state."},
+      {"label": "CHANGELOG", "text": "Draft concise user-facing release notes for the verified changes. Distinguish shipped behavior from remaining work."},
+      {"label": "CONTEXT SAVE", "text": "Prepare a compact handoff before context compaction: essential constraints, paths, decisions, tests, unresolved issues, and exact next step."}
+    ]}
+  ]
+}

@@ -95,6 +95,16 @@ static NSArray *enumerate(void) {
     }
     hid_free_enumeration(list); return out;
 }
+static NSArray *matchingDevices(NSArray *entries, NSString *serial) {
+    NSMutableArray *matches=[NSMutableArray array]; NSMutableSet *paths=[NSMutableSet set];
+    for (NSDictionary *entry in entries) {
+        NSString *path=entry[@"path"];
+        if (![entry[@"supported"] boolValue] || (serial.length && ![entry[@"serial"] isEqual:serial]) ||
+            !path.length || [paths containsObject:path]) continue;
+        [paths addObject:path]; [matches addObject:entry];
+    }
+    return matches;
+}
 // Draw at native scale and rotate before JPEG encoding; no Pillow or image tools.
 static NSData *image(NSString *text, NSString *detail, NSColor *color, int width, int height, int rotation) {
     int w=(rotation==90)?height:width, h=(rotation==90)?width:height;
@@ -144,6 +154,9 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
     NSArray *pages;
     NSInteger page, brightness, choice;
     NSMutableDictionary *held;
+    NSMutableSet<NSNumber *> *physicalKeys;
+    NSString *displayedRequest, *displayedSession;
+    BOOL displayValid, permissionArmed;
     NSMutableDictionary<NSNumber *,NSData *> *lastImages;
     double lastProbe, lastPaint, pulse;
     NSUInteger written;
@@ -160,6 +173,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
         simulation=sim; permissions=perms; serialFilter=serial; dirty=YES; brightness=30;
         sessions=[NSMutableDictionary dictionary]; actions=[NSMutableDictionary dictionary];
         requests=[NSMutableDictionary dictionary]; held=[NSMutableDictionary dictionary]; lastImages=[NSMutableDictionary dictionary];
+        physicalKeys=[NSMutableSet set];
         id config=parse([NSData dataWithContentsOfFile:[rootPath() stringByAppendingPathComponent:@"profiles/default.json"]]);
         pages=[config isKindOfClass:NSDictionary.class]?config[@"pages"]:nil;
         if (![pages isKindOfClass:NSArray.class] || !pages.count || pages.count>32) return nil;
@@ -181,11 +195,20 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
         if ([r[@"session_id"] isEqual:selected] && !r[@"result"] && [r[@"expires"] doubleValue]>now()) return r;
     return nil;
 }
+- (void)invalidatePermissionFrame {
+    displayValid=NO; permissionArmed=NO; dirty=YES;
+    // Keep physical levels: a still-held button cannot become a fresh press.
+    for (int key=0;key<36;key++) [held removeObjectForKey:[@(key) stringValue]];
+}
+- (void)selectSession:(NSString *)sid {
+    if (![selected isEqual:sid]) [self invalidatePermissionFrame];
+    selected=sid; dirty=YES;
+}
 - (void)cycleSession:(NSInteger)delta {
-    NSArray *ids=[self sessionIDs]; if (!ids.count) { selected=nil; return; }
+    NSArray *ids=[self sessionIDs]; if (!ids.count) { [self selectSession:nil]; return; }
     NSInteger current=[ids indexOfObject:selected?:@""];
     if (current==NSNotFound) current=0;
-    selected=ids[(current+delta%((NSInteger)ids.count)+(NSInteger)ids.count)%((NSInteger)ids.count)]; dirty=YES;
+    [self selectSession:ids[(current+delta%((NSInteger)ids.count)+(NSInteger)ids.count)%((NSInteger)ids.count)]];
 }
 - (void)queue:(NSString *)kind text:(NSString *)text {
     NSMutableDictionary *s=[self active];
@@ -200,13 +223,19 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
 - (void)key:(NSInteger)key down:(BOOL)down {
     if (!model || key<0 || key>=model->keys) return;
     NSString *k=[@(key) stringValue];
+    BOOL wasDown=[physicalKeys containsObject:@(key)];
+    if (down) [physicalKeys addObject:@(key)]; else [physicalKeys removeObject:@(key)];
+    if (wasDown==down) return;
     NSMutableDictionary *p=[self pending];
+    BOOL ready=displayValid && [displayedRequest isEqual:p[@"id"]?:@""] &&
+        [displayedSession isEqual:selected?:@""] && permissionArmed;
+    if ((p && !ready) || (!p && displayedRequest.length)) { [held removeObjectForKey:k]; return; }
     if (down) {
         if (held[k]) return;
         held[k]=@{ @"at":@(now()), @"request":p[@"id"]?:@"", @"session":selected?:@"" };
         if (!p) {
             if (key==0) {
-                for (NSString *sid in [self sessionIDs]) if ([sessions[sid][@"status"] isEqual:@"waiting"]) { selected=sid; dirty=YES; return; }
+                for (NSString *sid in [self sessionIDs]) if ([sessions[sid][@"status"] isEqual:@"waiting"]) { [self selectSession:sid]; return; }
             } else if (key==1) [self cycleSession:1];
             else if (key==2) { page=(page+1)%pages.count; dirty=YES; }
             else if (key==3) [self queue:@"abort" text:nil];
@@ -215,7 +244,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
                 if ((NSUInteger)(key-4)<items.count) [self queue:@"fill" text:items[key-4][@"text"]];
                 else {
                     NSArray *ids=[self sessionIDs]; NSInteger index=key-4-items.count;
-                    if (index>=0 && index<(NSInteger)ids.count) { selected=ids[index]; dirty=YES; }
+                    if (index>=0 && index<(NSInteger)ids.count) [self selectSession:ids[index]];
                 }
             }
         }
@@ -231,7 +260,14 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
 }
 - (void)input:(NSDictionary *)event {
     NSString *kind=event[@"kind"]; NSArray *values=event[@"values"];
-    if ([kind isEqual:@"keys"]) for (NSUInteger i=0;i<values.count;i++) [self key:i down:[values[i] boolValue]];
+    if ([kind isEqual:@"keys"]) {
+        for (NSUInteger i=0;i<values.count;i++) [self key:i down:[values[i] boolValue]];
+        // A frame presented while any button was held must see an all-up report
+        // before any permission key can be armed.
+        NSDictionary *p=[self pending];
+        if (p && displayValid && [displayedRequest isEqual:p[@"id"]] &&
+            [displayedSession isEqual:selected] && !physicalKeys.count) permissionArmed=YES;
+    }
     if ([kind isEqual:@"turn"]) for (NSUInteger i=0;i<values.count;i++) {
         NSInteger delta=[values[i] integerValue]; if (!delta) continue;
         if (i==0) [self cycleSession:delta];
@@ -261,12 +297,12 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
 - (void)disconnect {
     if (device) hid_close(device); device=NULL; if (!simulation) model=NULL;
     [held removeAllObjects]; [lastImages removeAllObjects]; dirty=YES;
+    [physicalKeys removeAllObjects]; [self invalidatePermissionFrame]; displayedRequest=nil; displayedSession=nil;
     for (NSMutableDictionary *r in requests.allValues) if (!r[@"result"]) r[@"result"]=@"defer";
 }
 - (void)probe {
     if (simulation || device || now()-lastProbe<2) return; lastProbe=now();
-    NSMutableArray *found=[NSMutableArray array];
-    for (NSDictionary *d in enumerate()) if ([d[@"supported"] boolValue] && (!serialFilter.length || [d[@"serial"] isEqual:serialFilter])) [found addObject:d];
+    NSArray *found=matchingDevices(enumerate(),serialFilter);
     if (found.count!=1) { errorText=found.count?@"Multiple decks: start --serial SERIAL":@"No supported deck connected"; return; }
     NSDictionary *info=found[0];
     // Seize explicitly: competing software must not interleave image reports.
@@ -286,7 +322,10 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
     return @{ @"ok":@YES, @"connected":@(device!=NULL), @"simulation":@(simulation), @"permissions":@(permissions),
         @"model":model?@(model->name):@"none", @"serial":hardwareSerial?:@"", @"selected":selected?:@"",
         @"page":pages[page][@"name"], @"brightness":@(brightness), @"sessions":ss,
-        @"pending":p?:@{}, @"error":errorText?:@"", @"reports_written":@(written) };
+        @"pending":p?:@{}, @"error":errorText?:@"", @"reports_written":@(written),
+        @"displayed_request":displayedRequest?:@"", @"displayed_session":displayedSession?:@"",
+        @"permission_armed":@(p && permissionArmed && displayValid &&
+            [displayedRequest isEqual:p[@"id"]] && [displayedSession isEqual:selected]) };
 }
 - (NSDictionary *)handle:(NSDictionary *)m {
     NSString *op=m[@"op"];
@@ -298,7 +337,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
         if ([m[@"event"] isEqual:@"SessionEnd"]) {
             [sessions removeObjectForKey:sid]; [actions removeObjectForKey:sid];
             for (NSMutableDictionary *r in requests.allValues) if ([r[@"session_id"] isEqual:sid]) r[@"result"]=@"defer";
-            if ([selected isEqual:sid]) { selected=nil; [self cycleSession:0]; } dirty=YES;
+            if ([selected isEqual:sid]) { [self selectSession:nil]; [self cycleSession:0]; } dirty=YES;
             return @{ @"ok":@YES };
         }
         if (!sessions[sid] && sessions.count>=64) return failure(@"Session limit reached");
@@ -317,7 +356,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
             @"PostToolUse":@"working", @"PostToolUseFailure":@"error", @"PermissionRequest":@"waiting",
             @"Notification":@"waiting", @"Stop":@"done", @"StopFailure":@"error", @"PreCompact":@"compacting", @"PostCompact":@"working" };
         NSString *state=states[clip(m[@"event"],40)]; if (state) { s[@"status"]=state; dirty=YES; }
-        if (!selected || !sessions[selected]) { selected=sid; dirty=YES; }
+        if (!selected || !sessions[selected]) [self selectSession:sid];
         NSMutableArray *ready=[NSMutableArray array];
         if ([op isEqual:@"exchange"]) {
             for (NSDictionary *a in actions[sid]) if ([a[@"expires"] doubleValue]>now()) [ready addObject:a];
@@ -327,7 +366,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
     }
     if ([op isEqual:@"select"]) {
         NSString *sid=clip(m[@"session_id"],128);
-        if (!sessions[sid]) return failure(@"Unknown session"); selected=sid; dirty=YES; return [self status];
+        if (!sessions[sid]) return failure(@"Unknown session"); [self selectSession:sid]; return [self status];
     }
     if ([op isEqual:@"permission"]) {
         if (!permissions || (!device && !simulation)) return @{ @"ok":@YES, @"result":@"defer" };
@@ -343,6 +382,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
         NSString *rid=NSUUID.UUID.UUIDString;
         requests[rid]=[@{ @"id":rid, @"session_id":sid, @"tool":clip(m[@"tool"],40),
             @"summary":m[@"summary"], @"expires":@(now()+25) } mutableCopy];
+        if ([selected isEqual:sid]) [self invalidatePermissionFrame];
         sessions[sid][@"status"]=@"waiting"; dirty=YES;
         return @{ @"ok":@YES, @"id":rid };
     }
@@ -378,10 +418,31 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
     }
     lastImages[cacheKey]=jpeg; return YES;
 }
+- (void)syncKeyLevels:(NSDictionary *)event {
+    if (![event[@"kind"] isEqual:@"keys"]) return;
+    [physicalKeys removeAllObjects]; NSArray *values=event[@"values"];
+    for (NSUInteger key=0;key<values.count;key++) if ([values[key] boolValue]) [physicalKeys addObject:@(key)];
+}
+- (BOOL)discardQueuedInput {
+    if (!device) return YES;
+    unsigned char buf[1024];
+    // Input queued during painting belongs to the previous display generation.
+    // Track its final key levels but never dispatch its controls or decisions.
+    for (int i=0;i<256;i++) {
+        int n=hid_read_timeout(device,buf,sizeof(buf),0);
+        if (n<0) { [self disconnect]; return NO; }
+        if (!n) return YES;
+        [self syncKeyLevels:SDDecode(model,[NSData dataWithBytes:buf length:n])];
+    }
+    return NO; // A flooded queue never arms permissions.
+}
 - (void)paint {
     if (!model || now()-lastPaint<0.2 || (!dirty && now()-pulse<1)) return;
     lastPaint=now(); pulse=now(); dirty=NO;
     NSMutableDictionary *s=[self active], *p=[self pending];
+    NSString *requestID=p[@"id"]?:@"", *sessionID=selected?:@"";
+    BOOL frameChanged=!displayValid || ![displayedRequest isEqual:requestID] || ![displayedSession isEqual:sessionID];
+    if (frameChanged) [self invalidatePermissionFrame];
     NSString *state=s[@"status"]?:@"offline";
     NSColor *color=[NSColor colorWithSRGBRed:0.12 green:0.2 blue:0.28 alpha:1];
     if ([state isEqual:@"working"]) color=[NSColor colorWithSRGBRed:0.1 green:0.3 blue:0.5 alpha:1];
@@ -415,7 +476,14 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
         NSString *context=s[@"context"] && [s[@"context"] doubleValue]>=0?[NSString stringWithFormat:@"%.0f%%",[s[@"context"] doubleValue]]:@"unknown";
         NSString *label=p?p[@"summary"]:[NSString stringWithFormat:@"%@ | %@ | %@ | context %@",s[@"project"]?:@"No session",state,pages[page][@"name"],context];
         NSString *detail=[NSString stringWithFormat:@"Dials: session / page / light / prompt | %@",items[choice%items.count][@"label"]];
-        [self writeImage:image(label,detail,color,model->touchWidth,100,model->rotation==90?90:0) key:0 touch:YES];
+        if (![self writeImage:image(label,detail,color,model->touchWidth,100,model->rotation==90?90:0) key:0 touch:YES]) return;
+    }
+    if (frameChanged) {
+        BOOL drained=[self discardQueuedInput];
+        if (!model) return;
+        displayedRequest=requestID; displayedSession=sessionID; displayValid=drained;
+        permissionArmed=p && drained && !physicalKeys.count;
+        dirty=!drained;
     }
 }
 - (void)tick {
@@ -432,7 +500,7 @@ static BOOL permissionFits(const SDModel *m, NSString *summary) {
     for (NSString *sid in sessions.allKeys) if ([sessions[sid][@"mod"] boolValue] && now()-[sessions[sid][@"heartbeat"] doubleValue]>60) {
         [sessions removeObjectForKey:sid]; [actions removeObjectForKey:sid]; dirty=YES;
     }
-    if (selected && !sessions[selected]) { selected=nil; [self cycleSession:0]; }
+    if (selected && !sessions[selected]) { [self selectSession:nil]; [self cycleSession:0]; }
     for (NSString *rid in requests.allKeys) if (now()-[requests[rid][@"expires"] doubleValue]>10) [requests removeObjectForKey:rid];
     [self paint];
 }

@@ -4,6 +4,7 @@
     "SessionStart": [{"hooks": [{"type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/stream-deck\" hook", "timeout": 3}]}],
     "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/stream-deck\" hook", "timeout": 3}]}],
     "PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/stream-deck\" hook", "timeout": 3}]}],
+    "PostToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/stream-deck\" hook", "timeout": 3}]}],
     "PostToolUseFailure": [{"matcher": "*", "hooks": [{"type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/stream-deck\" hook", "timeout": 3}]}],
     "PermissionRequest": [{"matcher": "*", "hooks": [{"type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/stream-deck\" hook", "timeout": 30}]}],
     "Notification": [{"matcher": "permission_prompt|idle_prompt|elicitation_dialog", "hooks": [{"type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/stream-deck\" hook", "timeout": 3}]}],

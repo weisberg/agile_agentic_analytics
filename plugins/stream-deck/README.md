@@ -144,7 +144,10 @@ session's `PermissionRequest`:
 An unselected waiting session can be reached from key 0 or the session controls
 before its request expires. A pending request owns the first keys of the selected
 session until resolved. A release only decides the request/session visible at
-key-down; a short tap cannot allow it. Other outstanding requests aren't
+key-down; a short tap cannot allow it. Permission keys stay disabled until the
+complete matching frame has been transmitted. Old queued input is discarded;
+buttons held during repaint must be released before a fresh press can decide.
+Changing sessions invalidates an in-progress hold. Other outstanding requests aren't
 automatically approved. Only one request per session is offered at a time.
 
 The hook waits at most about 26 seconds, with a 30-second Claude hook timeout.

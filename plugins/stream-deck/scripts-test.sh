@@ -12,8 +12,10 @@ xcrun clang -isysroot "$(xcrun --sdk macosx --show-sdk-path)" -fobjc-arc -Wall -
 "$test_dir/protocol"
 xcrun clang -isysroot "$(xcrun --sdk macosx --show-sdk-path)" \
   -I vendor/hidapi/hidapi -I vendor/hidapi/mac -c vendor/hidapi/mac/hid.c -o "$test_dir/hid.o"
+mkdir -p "$test_dir/bin" "$test_dir/profiles"
+cp profiles/default.json "$test_dir/profiles/default.json"
 xcrun clang -isysroot "$(xcrun --sdk macosx --show-sdk-path)" -fobjc-arc -Wall -Wextra -Werror \
   -I vendor/hidapi/hidapi -I vendor/hidapi/mac tests/permission-layout.m src/protocol.m "$test_dir/hid.o" \
-  -framework Foundation -framework AppKit -framework IOKit -framework CoreFoundation -o "$test_dir/layout"
-"$test_dir/layout"
+  -framework Foundation -framework AppKit -framework IOKit -framework CoreFoundation -o "$test_dir/bin/layout"
+"$test_dir/bin/layout"
 python3 -m unittest discover -s tests -p 'test_*.py' -v

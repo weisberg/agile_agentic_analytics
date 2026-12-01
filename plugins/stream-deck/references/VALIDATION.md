@@ -13,7 +13,7 @@ records development evidence rather than promising future test results.
 | Source binding | `bin/SOURCES.sha256` binds the delivered native executable to its input source and build script |
 | Production packet encoder/decoder | Key/LCD chunk headers and payload lengths, rotated touch dimensions, model allowlist, truncated inputs, signed dial deltas, touch coordinates |
 | Permission display layout | Actual AppKit text metrics reject summaries whose complete text would clip on both keys and strip, including wide-character input |
-| Native integration | 15 standard-library Python tests: session and turn targeting, no held-key repeat, classic-only behavior, request-bound hold/deny/expiry, session closure, malformed input/flags, offline hooks, state privacy, shared data path, cache portability |
+| Native integration | 16 standard-library Python tests: session and turn targeting, no held-key repeat, classic-only behavior, request-bound hold/deny/expiry, session closure, malformed input/flags, offline hooks, state privacy, shared data path, cache portability |
 | Offline installation rehearsal | Copied plugin directory with spaces, restricted PATH, and macOS sandbox denying outbound IP networking; bundled helper starts simulation and shuts down using only copied files and system frameworks |
 | Claude Mod behavior | 11 official `claude plugin test` cases: draft insertion/preservation, wrong-session rejection, main-turn targeting, session changes, stale-stop rejection, offline reporting, flag validation, and composition with another Mod's status band |
 | Strict plugin validation | Current CLI accepts the manifest, classic hooks, actual Mods module registration, and its statically enumerated API calls |
@@ -77,3 +77,12 @@ Python protocol snapshots are excluded from Ruff to preserve their exact hashes;
 the plugin's own Python tests follow the repository formatter. A dedicated macOS
 workflow runs the delivered binary's native tests and the pinned Claude Mods
 checks on GitHub.
+
+Release review additionally verified that permission key edges are bound to a
+fully transmitted request/session frame, queued pre-frame input cannot dispatch
+controls, held keys must return up before rearming, and changing sessions clears
+held permission decisions. Production-code tests reproduce pre-frame denial,
+pre-frame approval holds, and switching away and back during a hold. A successful
+PostToolUse hook clears waiting status; duplicate HID usage entries are selected
+by distinct device path. The universal helper and its source/binary checksums
+were rebuilt after these repairs.

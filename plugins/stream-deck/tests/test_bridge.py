@@ -64,7 +64,16 @@ class BridgeTests(unittest.TestCase):
         return self.rpc({"op": "input", "report": report})
 
     def permission(self, sid="a"):
-        return self.rpc({"op": "permission", "session_id": sid, "tool": "Bash", "summary": '{"command":"git status"}'})
+        reply = self.rpc({"op": "permission", "session_id": sid, "tool": "Bash", "summary": '{"command":"git status"}'})
+        if reply.get("id"):
+            for _ in range(100):
+                status = self.rpc({"op": "status"})
+                if status["displayed_request"] == reply["id"] and status["permission_armed"]:
+                    break
+                time.sleep(0.02)
+            else:
+                self.fail("Permission frame was not displayed and armed")
+        return reply
 
     def test_session_targeting_edges_and_existing_draft_contract(self):
         self.session("a")
@@ -135,7 +144,7 @@ class BridgeTests(unittest.TestCase):
         child.stdin.write(json.dumps(event).encode())
         child.stdin.close()
         for _ in range(100):
-            if self.rpc({"op": "status"})["pending"].get("id"):
+            if self.rpc({"op": "status"}).get("permission_armed"):
                 break
             time.sleep(0.02)
         self.key(1, True)
@@ -145,6 +154,19 @@ class BridgeTests(unittest.TestCase):
         child.stdout.close()
         self.assertEqual(response["hookSpecificOutput"]["decision"]["behavior"], "deny")
         self.assertNotIn("private", json.dumps(self.rpc({"op": "status"})))
+
+    def test_successful_tool_hook_clears_waiting_status(self):
+        self.session()
+        self.rpc({"op": "event", "session_id": "a", "event": "PermissionRequest"})
+        hooks = json.loads((ROOT / "hooks/hooks.json").read_text())["hooks"]
+        command = hooks["PostToolUse"][0]["hooks"][0]["command"]
+        output = subprocess.check_output(
+            ["/bin/sh", "-c", command],
+            env={**self.env, "CLAUDE_PLUGIN_ROOT": str(ROOT)},
+            input=json.dumps({"hook_event_name": "PostToolUse", "session_id": "a"}).encode(),
+        )
+        self.assertEqual(json.loads(output), {})
+        self.assertEqual(self.rpc({"op": "status"})["sessions"][0]["status"], "working")
 
     def test_session_end_cancels_pending_and_actions(self):
         self.session()
